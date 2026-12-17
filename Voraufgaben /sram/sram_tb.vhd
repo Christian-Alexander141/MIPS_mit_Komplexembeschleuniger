@@ -51,6 +51,8 @@ begin
         write_S <= '0';
 
         -- Test 2: read
+
+        
         read_s <= '1';
         wait until rising_edge(clk_s);   -- hier liest der Speicher
         read_s <= '0';

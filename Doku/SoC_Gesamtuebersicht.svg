@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1600 1060">
+  <defs>
+    <style>
+      .t  { font-family: 'DejaVu Sans', Arial, Helvetica, sans-serif; fill: #111827; }
+      .h1 { font-size: 24px; font-weight: 700; }
+      .h2 { font-size: 15px; font-weight: 700; }
+      .b  { font-size: 13px; font-weight: 700; }
+      .s  { font-size: 12px; }
+      .xs { font-size: 11px; fill: #374151; }
+      .i  { font-style: italic; }
+      .m  { text-anchor: middle; }
+      .warn { fill: #b91c1c; }
+      .given { fill: #eef0f3; stroke: #6b7280; stroke-width: 2; }
+      .sub   { fill: #ffffff; stroke: #6b7280; stroke-width: 1.2; }
+      .task  { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.8; }
+      .core  { fill: #dbeafe; stroke: #1d4ed8; stroke-width: 3.5; }
+      .tool  { fill: #ffffff; stroke: #9ca3af; stroke-width: 1.4; }
+      .note  { fill: #fffbeb; stroke: #d97706; stroke-width: 1.4; }
+      .bus   { stroke: #1f2937; stroke-linecap: butt; }
+      .tap   { stroke: #1f2937; stroke-width: 1.6; }
+      .cs    { stroke: #7c3aed; }
+      .wire  { stroke: #1f2937; stroke-width: 1.8; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrcs" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="1060" fill="#ffffff"/>
+
+  <!-- Titel -->
+  <text x="30" y="42" class="t h1">SoC-Gesamtübersicht: MIPS-CPU mit Komplex-Beschleuniger</text>
+  <text x="30" y="66" class="t s">Toplevel soc_top · Digilent Arty S7-50 (xc7s50csga324-1) · Speicherabbildung nach MIPS_Emulator (MemoryMap.java) · Variante A: Startbyte über UART, feste Testfälle im ROM</text>
+
+  <!-- FPGA-Grenze -->
+  <rect x="210" y="85" width="1190" height="735" rx="12" fill="#fbfbfc" stroke="#374151" stroke-width="2"/>
+  <text x="1385" y="108" class="t h2" text-anchor="end">FPGA · Entity soc_top</text>
+
+  <!-- Board-Pins links -->
+  <text x="30" y="112" class="t b">CLK</text>
+  <text x="30" y="128" class="t xs">F14 · 12 MHz (Empfehlung)</text>
+  <line x1="70" y1="108" x2="228" y2="108" class="wire" marker-end="url(#arr)"/>
+  <text x="30" y="150" class="t b">BTN0</text>
+  <text x="30" y="166" class="t xs">G15 · Reset</text>
+  <line x1="78" y1="146" x2="228" y2="146" class="wire" marker-end="url(#arr)"/>
+
+  <!-- Takt & Reset -->
+  <rect x="230" y="96" width="330" height="66" rx="8" class="task"/>
+  <text x="395" y="119" class="t b m">Takt &amp; Reset</text>
+  <text x="395" y="137" class="t xs m">12 MHz direkt, kein Taktteiler · Reset einsynchronisieren</text>
+  <text x="395" y="153" class="t xs m">clk / rst an alle Blöcke</text>
+
+  <!-- MIPS-CPU (vorgegeben) -->
+  <rect x="230" y="180" width="330" height="580" rx="10" class="given"/>
+  <text x="395" y="206" class="t h2 m">MIPS-CPU (cristian1604)</text>
+  <text x="395" y="225" class="t s i m">Single-Cycle · 32 Bit · unverändert</text>
+
+  <rect x="250" y="242" width="290" height="66" rx="6" class="sub"/>
+  <text x="395" y="268" class="t b m">Instruction_Memory (ROM, 512 B)</text>
+  <text x="395" y="288" class="t xs m">Export aus MIPS_Emulator · ≤ 128 Befehle</text>
+
+  <rect x="250" y="322" width="130" height="52" rx="6" class="sub"/>
+  <text x="315" y="345" class="t b m">PC</text>
+  <text x="315" y="362" class="t xs m">Reset → 0x0</text>
+
+  <rect x="400" y="322" width="140" height="52" rx="6" class="sub"/>
+  <text x="470" y="345" class="t b m">ControlUnit</text>
+  <text x="470" y="362" class="t xs m">10 Befehle</text>
+
+  <rect x="250" y="388" width="290" height="52" rx="6" class="sub"/>
+  <text x="395" y="419" class="t b m">Register_File (32 × 32 Bit)</text>
+
+  <rect x="250" y="454" width="290" height="52" rx="6" class="sub"/>
+  <text x="395" y="477" class="t b m">ALU</text>
+  <text x="395" y="495" class="t xs m">Ergebnis liegt immer auf address</text>
+
+  <text x="250" y="545" class="t b">Ports nach außen</text>
+  <text x="250" y="565" class="t xs">address, writedata, memwrite (Ausgänge)</text>
+  <text x="250" y="582" class="t xs">readdata (Eingang)</text>
+  <text x="250" y="606" class="t xs warn">kein MemRead-Signal:</text>
+  <text x="250" y="622" class="t xs warn">Lesen darf nichts verändern</text>
+
+  <!-- Busse -->
+  <line x1="560" y1="200" x2="1390" y2="200" class="bus" stroke-width="5"/>
+  <text x="575" y="191" class="t s">address[31:0]</text>
+  <line x1="560" y1="240" x2="1390" y2="240" class="bus" stroke-width="5"/>
+  <text x="575" y="231" class="t s">writedata[31:0]</text>
+  <line x1="560" y1="280" x2="1390" y2="280" class="bus" stroke-width="2.5"/>
+  <text x="575" y="272" class="t s">memwrite</text>
+  <circle cx="560" cy="200" r="4" fill="#1f2937"/>
+  <circle cx="560" cy="240" r="4" fill="#1f2937"/>
+  <circle cx="560" cy="280" r="4" fill="#1f2937"/>
+
+  <!-- Adressdekoder -->
+  <circle cx="740" cy="200" r="3.5" fill="#1f2937"/>
+  <line x1="740" y1="200" x2="740" y2="328" class="tap" marker-end="url(#arr)"/>
+  <rect x="640" y="330" width="200" height="92" rx="8" class="task"/>
+  <text x="740" y="356" class="t b m">Adressdekoder</text>
+  <text x="740" y="376" class="t xs m">address → cs_ram/cmul/uart</text>
+  <text x="740" y="393" class="t xs m">nach Speicherabbildung</text>
+  <text x="740" y="410" class="t xs m">(obere Adressbits)</text>
+
+  <line x1="840" y1="376" x2="1390" y2="376" class="cs" stroke-width="2.5"/>
+  <text x="975" y="368" class="t s" style="fill:#6d28d9">cs je Slave</text>
+
+  <!-- Abgriffe RAM -->
+  <circle cx="890" cy="200" r="3.5" fill="#1f2937"/>
+  <line x1="890" y1="200" x2="890" y2="448" class="tap" marker-end="url(#arr)"/>
+  <circle cx="915" cy="240" r="3.5" fill="#1f2937"/>
+  <line x1="915" y1="240" x2="915" y2="448" class="tap" marker-end="url(#arr)"/>
+  <circle cx="940" cy="280" r="3.5" fill="#1f2937"/>
+  <line x1="940" y1="280" x2="940" y2="448" class="tap" marker-end="url(#arr)"/>
+  <circle cx="965" cy="376" r="3.5" fill="#7c3aed"/>
+  <line x1="965" y1="376" x2="965" y2="448" class="cs" stroke-width="1.6" marker-end="url(#arrcs)"/>
+
+  <!-- Abgriffe CMUL -->
+  <circle cx="1065" cy="200" r="3.5" fill="#1f2937"/>
+  <line x1="1065" y1="200" x2="1065" y2="448" class="tap" marker-end="url(#arr)"/>
+  <circle cx="1090" cy="240" r="3.5" fill="#1f2937"/>
+  <line x1="1090" y1="240" x2="1090" y2="448" class="tap" marker-end="url(#arr)"/>
+  <circle cx="1115" cy="280" r="3.5" fill="#1f2937"/>
+  <line x1="1115" y1="280" x2="1115" y2="448" class="tap" marker-end="url(#arr)"/>
+  <circle cx="1140" cy="376" r="3.5" fill="#7c3aed"/>
+  <line x1="1140" y1="376" x2="1140" y2="448" class="cs" stroke-width="1.6" marker-end="url(#arrcs)"/>
+
+  <!-- Abgriffe UART-I/O -->
+  <circle cx="1265" cy="200" r="3.5" fill="#1f2937"/>
+  <line x1="1265" y1="200" x2="1265" y2="448" class="tap" marker-end="url(#arr)"/>
+  <circle cx="1290" cy="240" r="3.5" fill="#1f2937"/>
+  <line x1="1290" y1="240" x2="1290" y2="448" class="tap" marker-end="url(#arr)"/>
+  <circle cx="1315" cy="280" r="3.5" fill="#1f2937"/>
+  <line x1="1315" y1="280" x2="1315" y2="448" class="tap" marker-end="url(#arr)"/>
+  <circle cx="1340" cy="376" r="3.5" fill="#7c3aed"/>
+  <line x1="1340" y1="376" x2="1340" y2="448" class="cs" stroke-width="1.6" marker-end="url(#arrcs)"/>
+
+  <!-- Slaves -->
+  <rect x="870" y="450" width="155" height="190" rx="8" class="task"/>
+  <text x="947.5" y="500" class="t b m">Datenspeicher</text>
+  <text x="947.5" y="520" class="t s m">RAM 4 KiB</text>
+  <text x="947.5" y="540" class="t xs m">0x0000 – 0x0FFF</text>
+  <text x="947.5" y="566" class="t xs m">Lesen asynchron</text>
+  <text x="947.5" y="583" class="t xs m">(LUT-RAM)</text>
+
+  <rect x="1045" y="450" width="180" height="190" rx="8" class="core"/>
+  <text x="1135" y="497" class="t b m">Beschleuniger CMUL</text>
+  <text x="1135" y="516" class="t xs m">0x7F00 – 0x7F1F</text>
+  <text x="1135" y="541" class="t xs m">A_RE · A_IM · B_RE · B_IM</text>
+  <text x="1135" y="558" class="t xs m">CTRL · STATUS</text>
+  <text x="1135" y="575" class="t xs m">RES_RE · RES_IM</text>
+  <text x="1135" y="610" class="t xs i m">Kernstück der Aufgabe</text>
+
+  <rect x="1245" y="450" width="140" height="190" rx="8" class="task"/>
+  <text x="1315" y="476" class="t b m">UART-I/O</text>
+  <text x="1315" y="494" class="t xs m">Adresse: festlegen</text>
+  <text x="1315" y="516" class="t xs m">Byte empfangen?</text>
+  <text x="1315" y="531" class="t xs m">Sender frei?</text>
+  <text x="1315" y="546" class="t xs m">Byte senden</text>
+  <rect x="1257" y="562" width="116" height="62" rx="6" class="given"/>
+  <text x="1315" y="586" class="t b m" style="font-size:12px">uart.vhd</text>
+  <text x="1315" y="603" class="t xs m">Vorlage aus</text>
+  <text x="1315" y="617" class="t xs m">vhdl-agent</text>
+
+  <!-- UART-Pins rechts -->
+  <line x1="1385" y1="480" x2="1440" y2="480" class="wire" marker-end="url(#arr)"/>
+  <text x="1447" y="484" class="t s">uart_tx (R12)</text>
+  <line x1="1440" y1="515" x2="1387" y2="515" class="wire" marker-end="url(#arr)"/>
+  <text x="1447" y="519" class="t s">uart_rx (V12)</text>
+
+  <rect x="1425" y="555" width="165" height="95" rx="8" class="tool"/>
+  <text x="1507.5" y="577" class="t b m">Test-PC (USB-UART)</text>
+  <text x="1507.5" y="597" class="t xs m">Test: uart_exchange</text>
+  <text x="1507.5" y="614" class="t xs m">sendet Startbyte,</text>
+  <text x="1507.5" y="631" class="t xs m">prüft Antwortbytes</text>
+
+  <!-- Lesepfad -->
+  <line x1="947.5" y1="640" x2="947.5" y2="700" class="wire"/>
+  <line x1="1135" y1="640" x2="1135" y2="700" class="wire"/>
+  <line x1="1315" y1="640" x2="1315" y2="700" class="wire"/>
+  <circle cx="947.5" cy="700" r="3.5" fill="#1f2937"/>
+  <circle cx="1135" cy="700" r="3.5" fill="#1f2937"/>
+  <circle cx="1315" cy="700" r="3.5" fill="#1f2937"/>
+  <text x="954" y="672" class="t xs">rdata</text>
+  <text x="1141" y="672" class="t xs">rdata</text>
+  <text x="1321" y="672" class="t xs">rdata</text>
+  <line x1="1315" y1="700" x2="842" y2="700" class="bus" stroke-width="4" marker-end="url(#arr)"/>
+  <text x="870" y="722" class="t s">Lesedaten der Slaves</text>
+
+  <line x1="740" y1="422" x2="740" y2="648" class="tap" marker-end="url(#arr)"/>
+  <text x="748" y="535" class="t xs">Auswahl: alle cs</text>
+  <text x="748" y="550" class="t xs">(kein eigenes cs)</text>
+
+  <rect x="640" y="650" width="200" height="100" rx="8" class="task"/>
+  <text x="740" y="680" class="t b m">Lese-Multiplexer</text>
+  <text x="740" y="700" class="t xs m">wählt rdata per cs aus</text>
+  <text x="740" y="717" class="t xs m">kein Tristate im FPGA</text>
+  <text x="740" y="734" class="t xs m">(statt bidirektionalem Bus)</text>
+
+  <line x1="640" y1="700" x2="562" y2="700" class="bus" stroke-width="4" marker-end="url(#arr)"/>
+  <text x="603" y="686" class="t xs m">readdata</text>
+
+  <!-- Werkzeugkette -->
+  <text x="210" y="858" class="t h2">Werkzeugkette (außerhalb des FPGA)</text>
+
+  <rect x="210" y="873" width="230" height="92" rx="8" class="tool"/>
+  <text x="325" y="904" class="t b m">Python-Programm</text>
+  <text x="325" y="924" class="t xs m">Teilmenge, nur ganze Zahlen</text>
+  <text x="325" y="942" class="t xs m">feste Testfälle, Ausgabe per UART</text>
+
+  <line x1="440" y1="919" x2="498" y2="919" class="wire" marker-end="url(#arr)"/>
+
+  <rect x="500" y="873" width="280" height="92" rx="8" class="tool"/>
+  <text x="640" y="904" class="t b m">MIPS_Emulator (Golden Model)</text>
+  <text x="640" y="924" class="t xs m">Übersetzer · Assembler · Simulation</text>
+  <text x="640" y="942" class="t xs m">Bus · RAM · CMUL · UART-Modell (geplant)</text>
+
+  <line x1="780" y1="894" x2="848" y2="894" class="wire" marker-end="url(#arr)"/>
+  <line x1="780" y1="944" x2="848" y2="944" class="wire" marker-end="url(#arr)"/>
+
+  <rect x="850" y="873" width="290" height="42" rx="8" class="tool"/>
+  <text x="995" y="890" class="t b m">Instruction_Memory.vhd</text>
+  <text x="995" y="907" class="t xs m">ersetzt Originaldatei, nur Programminhalt neu</text>
+
+  <rect x="850" y="923" width="290" height="42" rx="8" class="tool"/>
+  <text x="995" y="940" class="t b m">Golden Testbench + Hardwaretest</text>
+  <text x="995" y="957" class="t xs m">Erwartung: Endzustand / UART-Antwortbytes</text>
+
+  <rect x="1170" y="873" width="230" height="92" rx="8" class="note"/>
+  <text x="1285" y="896" class="t b m">Für Mensch und Agent gleich:</text>
+  <text x="1285" y="916" class="t xs m">Spezifikation · CPU · ROM-Programm</text>
+  <text x="1285" y="933" class="t xs m">uart.vhd-Vorlage · Emulator-Version</text>
+  <text x="1285" y="950" class="t xs m">Golden Testbench · Werkzeugkette</text>
+
+  <!-- Legende -->
+  <rect x="210" y="995" width="28" height="20" rx="4" class="given"/>
+  <text x="246" y="1010" class="t s">vorgegeben, unverändert</text>
+  <rect x="440" y="995" width="28" height="20" rx="4" class="task"/>
+  <text x="476" y="1010" class="t s">Aufgabe Mensch gegen Agent</text>
+  <rect x="700" y="995" width="28" height="20" rx="4" class="core"/>
+  <text x="736" y="1010" class="t s">Kernstück: Beschleuniger</text>
+  <text x="210" y="1040" class="t xs">Abgriffe je Slave (von links nach rechts): address · writedata · memwrite · cs. Adressen und Register nach MIPS_Emulator; Adresse der UART-I/O noch offen. Stand 06.12.2026.</text>
+</svg>

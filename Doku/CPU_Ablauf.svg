@@ -1,0 +1,464 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1670" viewBox="0 0 1600 1670">
+  <defs>
+    <style>
+      .t  { font-family: 'DejaVu Sans', Arial, Helvetica, sans-serif; fill: #111827; }
+      .h1 { font-size: 24px; font-weight: 700; }
+      .h2 { font-size: 16px; font-weight: 700; }
+      .b  { font-size: 13px; font-weight: 700; }
+      .s  { font-size: 12px; }
+      .xs { font-size: 11px; fill: #374151; }
+      .i  { font-style: italic; }
+      .ctl { fill: #7c3aed; font-weight: 700; }
+      .given { fill: #eef0f3; stroke: #6b7280; stroke-width: 2; }
+      .sub   { fill: #ffffff; stroke: #6b7280; stroke-width: 1.3; }
+      .reg   { fill: #ffffff; stroke: #111827; stroke-width: 2.6; }
+      .task  { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.8; stroke-dasharray: 7 4; }
+      .tbox  { fill: #ffffff; stroke: #3b82f6; stroke-width: 1.4; }
+      .note  { fill: #fffbeb; stroke: #d97706; stroke-width: 1.4; }
+      .wire  { stroke: #1f2937; stroke-width: 1.8; fill: none; }
+      .bus   { stroke: #1f2937; stroke-width: 5; fill: none; }
+      .ctlw  { stroke: #7c3aed; stroke-width: 1.6; fill: none; }
+      .ctlwire { stroke: #7c3aed; stroke-width: 1.8; fill: none; }
+      .lw    { stroke: #fb923c; stroke-opacity: 0.55; stroke-width: 11; fill: none;
+               stroke-linecap: round; stroke-linejoin: round; }
+      .wave  { stroke: #111827; stroke-width: 1.6; fill: #ffffff; }
+      .edge  { stroke: #b91c1c; stroke-width: 1.4; stroke-dasharray: 6 4; }
+      .grid  { stroke: #d1d5db; stroke-width: 1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrc" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#f3f4f6"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#9ca3af" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1670" fill="#ffffff"/>
+<text x="30" y="42" class="t h1" >CPU-Ablauf: Single-Cycle-MIPS (cristian1604)</text>
+<text x="30" y="66" class="t s" >Jeder Befehl braucht genau einen Takt · gespeichert wird nur an der steigenden Flanke · Signalnamen wie in MIPS/CPU/DataPath.vhd · Gesamtbild des SoC: SoC_Gesamtuebersicht.svg</text>
+<text x="30" y="100" class="t h2" >A · Datenpfad</text>
+<rect x="20" y="112" width="1050" height="740" rx="10" class="given" />
+<text x="1055" y="134" class="t b" text-anchor="end" >MIPS-CPU · MIPS/CPU/DataPath.vhd · vorgegeben, unverändert</text>
+<polyline points="130,360 180,360" class="lw"/>
+<polyline points="330,360 370,360" class="lw"/>
+<polyline points="370,330 370,520" class="lw"/>
+<polyline points="370,330 520,330" class="lw"/>
+<polyline points="370,360 410,360 410,400 455,400" class="lw"/>
+<polyline points="475,420 520,420" class="lw"/>
+<polyline points="690,330 800,330" class="lw"/>
+<polyline points="370,520 520,520" class="lw"/>
+<polyline points="690,520 740,520" class="lw"/>
+<polyline points="762,470 800,470" class="lw"/>
+<polyline points="890,385 1140,385" class="lw"/>
+<polyline points="1125,385 1125,350 1460,350 1460,420" class="lw"/>
+<polyline points="1220,410 1220,465" class="lw"/>
+<polyline points="1360,500 1300,500" class="lw"/>
+<polyline points="1140,490 985,490" class="lw"/>
+<polyline points="960,465 935,465 935,600 495,600 495,460 520,460" class="lw"/>
+<rect x="40" y="320" width="90" height="80" rx="4" class="reg" />
+<text x="85" y="350" class="t b" text-anchor="middle" >PC</text>
+<text x="85" y="367" class="t xs" text-anchor="middle" >PC.vhd</text>
+<text x="85" y="382" class="t xs" text-anchor="middle" >Reset → 0</text>
+<polyline points="76,400 85,390 94,400" fill="none" stroke="#111827" stroke-width="1.6"/>
+<text x="85" y="414" class="t xs" text-anchor="middle" >clk</text>
+<polyline points="130,360 180,360" class="wire" marker-end="url(#arr)"/>
+<circle cx="150" cy="360" r="3.6" fill="#1f2937"/>
+<rect x="180" y="300" width="150" height="120" rx="6" class="sub" />
+<text x="255" y="336" class="t b" text-anchor="middle" >Instruction_Memory</text>
+<text x="255" y="354" class="t xs" text-anchor="middle" >ROM · ≤ 128 Befehle</text>
+<text x="255" y="370" class="t xs" text-anchor="middle" >liest ohne Takt</text>
+<text x="255" y="386" class="t xs" text-anchor="middle" >Adresse = PC</text>
+<polyline points="330,360 370,360" class="wire"/>
+<text x="350" y="352" class="t xs" text-anchor="middle" >instr</text>
+<line x1="370" y1="175" x2="370" y2="545" class="bus"/>
+<polyline points="370,175 500,175" class="wire" marker-end="url(#arr)"/>
+<text x="378" y="169" class="t xs" >opcode [31:26]</text>
+<polyline points="370,205 500,205" class="wire" marker-end="url(#arr)"/>
+<text x="378" y="199" class="t xs" >funct [5:0]</text>
+<polyline points="370,330 520,330" class="wire" marker-end="url(#arr)"/>
+<text x="378" y="324" class="t xs" >rs [25:21]</text>
+<polyline points="370,360 520,360" class="wire" marker-end="url(#arr)"/>
+<text x="378" y="354" class="t xs" >rt [20:16]</text>
+<circle cx="410" cy="360" r="3.6" fill="#1f2937"/>
+<polyline points="410,360 410,400 455,400" class="wire" marker-end="url(#arr)"/>
+<polyline points="370,440 455,440" class="wire" marker-end="url(#arr)"/>
+<text x="378" y="434" class="t xs" >rd [15:11]</text>
+<polyline points="370,520 520,520" class="wire" marker-end="url(#arr)"/>
+<text x="378" y="514" class="t xs" >imm [15:0]</text>
+<text x="378" y="562" class="t xs" >addr [25:0] → j</text>
+<polyline points="370,545 370,552" class="wire"/>
+<rect x="500" y="145" width="320" height="100" rx="6" class="sub" />
+<text x="660" y="168" class="t b" text-anchor="middle" >ControlUnit</text>
+<text x="660" y="185" class="t xs" text-anchor="middle" >MainDecoder + ALUdecoder</text>
+<text x="660" y="201" class="t xs" text-anchor="middle" >opcode, funct → Steuersignale (ohne Takt)</text>
+<text x="660" y="220" class="t xs ctl" text-anchor="middle" >RegWrite · RegDst · ALUSrc · Branch</text>
+<text x="660" y="236" class="t xs ctl" text-anchor="middle" >MemWrite · MemtoReg · Jump · ALUCtrl</text>
+<polygon points="455,385 477,398 477,442 455,455" class="sub"/>
+<text x="461" y="404" class="t xs" >0</text>
+<text x="461" y="444" class="t xs" >1</text>
+<polyline points="475,420 520,420" class="wire" marker-end="url(#arr)"/>
+<line x1="465" y1="449" x2="465" y2="470" class="ctlw"/>
+<text x="465" y="482" class="t xs ctl" text-anchor="middle" >RegDst</text>
+<rect x="520" y="300" width="170" height="180" rx="4" class="reg" />
+<text x="528" y="334" class="t xs" >A1</text>
+<text x="528" y="364" class="t xs" >A2</text>
+<text x="528" y="424" class="t xs" >A3</text>
+<text x="528" y="464" class="t xs" >WD3</text>
+<text x="682" y="334" class="t xs" text-anchor="end" >RD1</text>
+<text x="682" y="424" class="t xs" text-anchor="end" >RD2</text>
+<text x="605" y="388" class="t b" text-anchor="middle" >Register_File</text>
+<text x="605" y="404" class="t xs" text-anchor="middle" >32 × 32 Bit</text>
+<polyline points="596,480 605,470 614,480" fill="none" stroke="#111827" stroke-width="1.6"/>
+<line x1="605" y1="300" x2="605" y2="282" class="ctlw"/>
+<text x="605" y="277" class="t xs ctl" text-anchor="middle" >RegWrite (WE3)</text>
+<rect x="520" y="500" width="170" height="40" rx="6" class="sub" />
+<text x="605" y="516" class="t b" text-anchor="middle" >SignExtend</text>
+<text x="605" y="532" class="t xs" text-anchor="middle" >16 → 32 Bit mit Vorzeichen</text>
+<polyline points="690,330 800,330" class="wire" marker-end="url(#arr)"/>
+<text x="745" y="324" class="t xs" text-anchor="middle" >srca</text>
+<polyline points="690,420 740,420" class="wire" marker-end="url(#arr)"/>
+<circle cx="705" cy="420" r="3.6" fill="#1f2937"/>
+<polyline points="690,520 740,520" class="wire" marker-end="url(#arr)"/>
+<polygon points="740,405 762,418 762,522 740,535" class="sub"/>
+<text x="746" y="424" class="t xs" >0</text>
+<text x="746" y="524" class="t xs" >1</text>
+<polyline points="762,470 800,470" class="wire" marker-end="url(#arr)"/>
+<text x="781" y="464" class="t xs" text-anchor="middle" >srcb</text>
+<line x1="751" y1="528" x2="751" y2="550" class="ctlw"/>
+<text x="751" y="562" class="t xs ctl" text-anchor="middle" >ALUSrc</text>
+<polygon points="800,300 890,340 890,500 800,540 800,435 818,420 800,405" class="sub"/>
+<text x="850" y="412" class="t b" text-anchor="middle" >ALU</text>
+<text x="850" y="428" class="t xs" text-anchor="middle" >ALU.vhd</text>
+<line x1="845" y1="320" x2="845" y2="292" class="ctlw"/>
+<text x="845" y="287" class="t xs ctl" text-anchor="middle" >ALUCtrl</text>
+<polyline points="890,350 915,350" class="wire"/>
+<text x="918" y="354" class="t xs" >zero → pcsrc</text>
+<polyline points="890,385 1070,385" class="wire"/>
+<text x="897" y="379" class="t xs" >alu_result</text>
+<circle cx="1010" cy="385" r="3.6" fill="#1f2937"/>
+<polyline points="1010,385 1010,440 985,440" class="wire" marker-end="url(#arr)"/>
+<polygon points="982,425 982,505 960,492 960,438" class="sub"/>
+<text x="981" y="444" class="t xs" text-anchor="end" >0</text>
+<text x="981" y="494" class="t xs" text-anchor="end" >1</text>
+<line x1="972" y1="432" x2="972" y2="414" class="ctlw"/>
+<text x="972" y="409" class="t xs ctl" text-anchor="middle" >MemtoReg</text>
+<polyline points="960,465 935,465 935,600 495,600 495,460 520,460" class="wire" marker-end="url(#arr)"/>
+<text x="615" y="594" class="t xs" >result_mem → WD3 (an der nächsten Flanke gespeichert)</text>
+<polyline points="705,420 705,575 1070,575" class="wire"/>
+<text x="800" y="569" class="t xs" text-anchor="middle" >rd2</text>
+<line x1="880" y1="620" x2="1070" y2="620" class="ctlwire"/>
+<text x="885" y="614" class="t xs ctl" >MemWrite</text>
+<rect x="1064" y="379" width="12" height="12" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+<text x="1060" y="376" class="t xs" text-anchor="end" font-weight="700">address</text>
+<rect x="1064" y="484" width="12" height="12" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+<text x="1060" y="481" class="t xs" text-anchor="end" font-weight="700">readdata</text>
+<rect x="1064" y="569" width="12" height="12" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+<text x="1060" y="566" class="t xs" text-anchor="end" font-weight="700">writedata</text>
+<rect x="1064" y="614" width="12" height="12" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+<text x="1060" y="611" class="t xs" text-anchor="end" font-weight="700">memwrite</text>
+<polyline points="150,360 150,680 160,680" class="wire" marker-end="url(#arr)"/>
+<rect x="160" y="660" width="80" height="40" rx="6" class="sub" />
+<text x="200" y="680" class="t b" text-anchor="middle" >+4</text>
+<text x="200" y="694" class="t xs" text-anchor="middle" >ALU_suma_4</text>
+<polyline points="240,680 780,680" class="wire" marker-end="url(#arr)"/>
+<text x="250" y="674" class="t xs" >pc_out_next (PC+4)</text>
+<circle cx="520" cy="680" r="3.6" fill="#1f2937"/>
+<polyline points="520,680 520,765 555,765" class="wire" marker-end="url(#arr)"/>
+<polyline points="605,540 605,700" class="wire" marker-end="url(#arr)"/>
+<rect x="575" y="700" width="60" height="25" rx="4" class="sub" />
+<text x="605" y="717" class="t b" text-anchor="middle" >&lt;&lt;2</text>
+<text x="642" y="717" class="t xs" >corrimiento (×4)</text>
+<polyline points="605,725 605,745" class="wire" marker-end="url(#arr)"/>
+<rect x="555" y="745" width="100" height="40" rx="6" class="sub" />
+<text x="605" y="762" class="t b" text-anchor="middle" >+</text>
+<text x="605" y="777" class="t xs" text-anchor="middle" >Sprungziel beq</text>
+<polyline points="655,765 780,765" class="wire" marker-end="url(#arr)"/>
+<text x="717" y="759" class="t xs" text-anchor="middle" >pc_branch</text>
+<polygon points="780,665 802,678 802,767 780,780" class="sub"/>
+<text x="786" y="684" class="t xs" >0</text>
+<text x="786" y="769" class="t xs" >1</text>
+<path d="M700,785 h18 a13,13 0 0 1 0,26 h-18 z" class="sub"/>
+<text x="696" y="795" class="t xs ctl" text-anchor="end" >Branch</text>
+<text x="696" y="809" class="t xs" text-anchor="end" >zero</text>
+<polyline points="731,798 791,798 791,774" class="wire" marker-end="url(#arr)"/>
+<text x="760" y="792" class="t xs" text-anchor="middle" >pcsrc</text>
+<polyline points="802,722 1010,722" class="wire" marker-end="url(#arr)"/>
+<text x="860" y="716" class="t xs" text-anchor="middle" >pc_in</text>
+<rect x="830" y="740" width="160" height="50" rx="6" class="sub" />
+<text x="910" y="760" class="t b" text-anchor="middle" >Sprungziel j</text>
+<text x="910" y="777" class="t xs" text-anchor="middle" >PC+4[31:28] &amp; addr &amp; 00</text>
+<polyline points="990,765 1010,765" class="wire" marker-end="url(#arr)"/>
+<polygon points="1010,690 1032,703 1032,777 1010,790" class="sub"/>
+<text x="1016" y="726" class="t xs" >0</text>
+<text x="1016" y="769" class="t xs" >1</text>
+<line x1="1021" y1="697" x2="1021" y2="676" class="ctlw"/>
+<text x="1021" y="671" class="t xs ctl" text-anchor="middle" >Jump</text>
+<polyline points="1032,740 1050,740 1050,835 30,835 30,360 40,360" class="wire" marker-end="url(#arr)"/>
+<text x="540" y="829" class="t xs" text-anchor="middle" >pc_next_j → der PC übernimmt den Wert an der nächsten Flanke</text>
+<rect x="1100" y="290" width="480" height="360" rx="10" class="task" />
+<text x="1340" y="311" class="t b" text-anchor="middle" >Außerhalb der CPU: dein Teil im soc_top</text>
+<text x="1340" y="327" class="t xs" text-anchor="middle" >nur schematisch, siehe SoC_Gesamtuebersicht.svg</text>
+<polyline points="1070,385 1140,385" class="wire" marker-end="url(#arr)"/>
+<circle cx="1125" cy="385" r="3.6" fill="#1f2937"/>
+<polyline points="1125,385 1125,350 1460,350 1460,420" class="wire" marker-end="url(#arr)"/>
+<text x="1290" y="344" class="t xs" text-anchor="middle" >address (mittlere Bits: welches Wort)</text>
+<rect x="1140" y="362" width="160" height="48" rx="6" class="tbox" />
+<text x="1220" y="383" class="t b" text-anchor="middle" >Adressdekoder</text>
+<text x="1220" y="400" class="t xs" text-anchor="middle" >obere Adressbits → cs</text>
+<polyline points="1220,410 1220,465" class="ctlwire" marker-end="url(#arrc)"/>
+<text x="1226" y="442" class="t xs ctl" >alle cs = Auswahl</text>
+<polyline points="1300,386 1340,386 1340,450 1360,450" class="ctlwire" marker-end="url(#arrc)"/>
+<text x="1304" y="380" class="t xs ctl" >je Gerät ein cs</text>
+<rect x="1360" y="420" width="200" height="140" rx="6" class="tbox" />
+<text x="1460" y="444" class="t b" text-anchor="middle" >Geräte</text>
+<text x="1460" y="461" class="t xs" text-anchor="middle" >RAM · CMUL · UART-I/O</text>
+<text x="1460" y="487" class="t xs" text-anchor="middle" >schreiben: an der Flanke,</text>
+<text x="1460" y="502" class="t xs" text-anchor="middle" >wenn memwrite = 1 und cs = 1</text>
+<text x="1460" y="528" class="t xs" text-anchor="middle" >lesen: ohne Takt (rdata)</text>
+<rect x="1140" y="465" width="160" height="50" rx="6" class="tbox" />
+<text x="1220" y="487" class="t b" text-anchor="middle" >Lese-Multiplexer</text>
+<text x="1220" y="504" class="t xs" text-anchor="middle" >wählt rdata per cs</text>
+<polyline points="1360,500 1300,500" class="wire" marker-end="url(#arr)"/>
+<text x="1330" y="494" class="t xs" text-anchor="middle" >rdata</text>
+<polyline points="1140,490 985,490" class="wire" marker-end="url(#arr)"/>
+<polyline points="1070,575 1400,575 1400,560" class="wire" marker-end="url(#arr)"/>
+<text x="1180" y="569" class="t xs" text-anchor="middle" >writedata</text>
+<polyline points="1070,620 1440,620 1440,560" class="ctlwire" marker-end="url(#arrc)"/>
+<text x="1180" y="614" class="t xs ctl" text-anchor="middle" >memwrite</text>
+<rect x="1100" y="666" width="480" height="186" rx="8" class="sub" />
+<text x="1114" y="688" class="t b" >Legende</text>
+<line x1="1116" y1="708" x2="1156" y2="708" class="lw"/>
+<text x="1168" y="712" class="t xs" >Weg eines lw $t0, 4($s0): alles innerhalb eines Takts</text>
+<line x1="1116" y1="732" x2="1156" y2="732" class="ctlwire"/>
+<text x="1168" y="736" class="t xs" >Steuersignal aus der ControlUnit (hängt nur vom Befehl ab)</text>
+<rect x="1120" y="746" width="32" height="22" rx="2" class="reg" />
+<polyline points="1127,768 1136,758 1145,768" fill="none" stroke="#111827" stroke-width="1.6"/>
+<text x="1168" y="761" class="t xs" >getaktet: speichert nur an der steigenden Flanke</text>
+<rect x="1120" y="776" width="32" height="18" rx="2" class="sub" />
+<text x="1168" y="789" class="t xs" >kombinatorisch: Ausgang folgt dem Eingang ohne Takt</text>
+<circle cx="1136" cy="810" r="3.6" fill="#1f2937"/>
+<line x1="1120" y1="810" x2="1152" y2="810" class="wire"/>
+<text x="1168" y="814" class="t xs" >Verbindung · Kreuzung ohne Punkt = keine Verbindung</text>
+<rect x="1130" y="823" width="12" height="12" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+<text x="1168" y="833" class="t xs" >Port der CPU: address, writedata, memwrite raus, readdata rein</text>
+<text x="30" y="885" class="t h2" >B · Ein Takt im Zeitverlauf: lw $t0, 4($s0)</text>
+<text x="30" y="905" class="t s" >Bei 12 MHz dauert ein Takt 83,3 ns. Zwischen zwei Flanken läuft nur Kombinatorik, gespeichert wird an der Flanke. Schraffiert = Wert ändert sich noch, noch nicht gültig.</text>
+<text x="40" y="954" class="t b" >clk</text>
+<line x1="230" y1="972" x2="1560" y2="972" class="grid"/>
+<text x="40" y="999" class="t b" >PC</text>
+<line x1="230" y1="1017" x2="1560" y2="1017" class="grid"/>
+<text x="40" y="1039" class="t b" >instr</text>
+<line x1="230" y1="1057" x2="1560" y2="1057" class="grid"/>
+<text x="40" y="1079" class="t b" >address</text>
+<line x1="230" y1="1097" x2="1560" y2="1097" class="grid"/>
+<text x="40" y="1119" class="t b" >readdata</text>
+<line x1="230" y1="1137" x2="1560" y2="1137" class="grid"/>
+<text x="40" y="1159" class="t b" >WD3 (result_mem)</text>
+<line x1="230" y1="1177" x2="1560" y2="1177" class="grid"/>
+<text x="40" y="1199" class="t b" >Register $t0</text>
+<line x1="230" y1="1217" x2="1560" y2="1217" class="grid"/>
+<line x1="320" y1="928" x2="320" y2="1215" class="edge"/>
+<text x="320" y="924" class="t xs" text-anchor="middle" font-weight="700" fill="#b91c1c" style="fill:#b91c1c">steigende Flanke k</text>
+<line x1="1420" y1="928" x2="1420" y2="1215" class="edge"/>
+<text x="1420" y="924" class="t xs" text-anchor="middle" font-weight="700" fill="#b91c1c" style="fill:#b91c1c">steigende Flanke k+1</text>
+<polyline points="230,964 320,964 320,936 870,936 870,964 1420,964 1420,936 1560,936" fill="none" stroke="#111827" stroke-width="1.8"/>
+<polygon points="230,995 236,983 314,983 320,995 314,1007 236,1007" fill="#ffffff" stroke="#111827" stroke-width="1.4"/>
+<text x="275.0" y="999" class="t xs" text-anchor="middle" >alt</text>
+<polygon points="320,995 326,983 329,983 335,995 329,1007 326,1007" fill="url(#hatch)" stroke="#111827" stroke-width="1.4"/>
+<polygon points="335,995 341,983 1414,983 1420,995 1414,1007 341,1007" fill="#fff7ed" stroke="#111827" stroke-width="1.4"/>
+<circle cx="355" cy="995" r="9" fill="#111827"/>
+<text x="355" y="999" class="t xs" text-anchor="middle" style="fill:#ffffff;font-weight:700">1</text>
+<text x="877.5" y="999" class="t xs" text-anchor="middle" >Adresse des lw</text>
+<polygon points="1420,995 1426,983 1429,983 1435,995 1429,1007 1426,1007" fill="url(#hatch)" stroke="#111827" stroke-width="1.4"/>
+<polygon points="1435,995 1441,983 1554,983 1560,995 1554,1007 1441,1007" fill="#ffffff" stroke="#111827" stroke-width="1.4"/>
+<text x="1497.5" y="999" class="t xs" text-anchor="middle" >PC+4</text>
+<polygon points="230,1035 236,1023 329,1023 335,1035 329,1047 236,1047" fill="#ffffff" stroke="#111827" stroke-width="1.4"/>
+<text x="282.5" y="1039" class="t xs" text-anchor="middle" >alt</text>
+<polygon points="335,1035 341,1023 394,1023 400,1035 394,1047 341,1047" fill="url(#hatch)" stroke="#111827" stroke-width="1.4"/>
+<polygon points="400,1035 406,1023 1424,1023 1430,1035 1424,1047 406,1047" fill="#fff7ed" stroke="#111827" stroke-width="1.4"/>
+<circle cx="420" cy="1035" r="9" fill="#111827"/>
+<text x="420" y="1039" class="t xs" text-anchor="middle" style="fill:#ffffff;font-weight:700">2</text>
+<text x="915.0" y="1039" class="t xs" text-anchor="middle" >lw $t0, 4($s0) · Steuersignale: RegWrite = 1, ALUSrc = 1, MemtoReg = 1</text>
+<polygon points="1430,1035 1436,1023 1484,1023 1490,1035 1484,1047 1436,1047" fill="url(#hatch)" stroke="#111827" stroke-width="1.4"/>
+<polygon points="1490,1035 1496,1023 1554,1023 1560,1035 1554,1047 1496,1047" fill="#ffffff" stroke="#111827" stroke-width="1.4"/>
+<text x="1525.0" y="1039" class="t xs" text-anchor="middle" >nächster</text>
+<polygon points="230,1075 236,1063 329,1063 335,1075 329,1087 236,1087" fill="#ffffff" stroke="#111827" stroke-width="1.4"/>
+<text x="282.5" y="1079" class="t xs" text-anchor="middle" >alt</text>
+<polygon points="335,1075 341,1063 594,1063 600,1075 594,1087 341,1087" fill="url(#hatch)" stroke="#111827" stroke-width="1.4"/>
+<polygon points="600,1075 606,1063 1434,1063 1440,1075 1434,1087 606,1087" fill="#fff7ed" stroke="#111827" stroke-width="1.4"/>
+<circle cx="620" cy="1075" r="9" fill="#111827"/>
+<text x="620" y="1079" class="t xs" text-anchor="middle" style="fill:#ffffff;font-weight:700">3</text>
+<text x="1020.0" y="1079" class="t xs" text-anchor="middle" >$s0 + 4</text>
+<polygon points="1440,1075 1446,1063 1554,1063 1560,1075 1554,1087 1446,1087" fill="url(#hatch)" stroke="#111827" stroke-width="1.4"/>
+<polygon points="230,1115 236,1103 329,1103 335,1115 329,1127 236,1127" fill="#ffffff" stroke="#111827" stroke-width="1.4"/>
+<text x="282.5" y="1119" class="t xs" text-anchor="middle" >alt</text>
+<polygon points="335,1115 341,1103 854,1103 860,1115 854,1127 341,1127" fill="url(#hatch)" stroke="#111827" stroke-width="1.4"/>
+<polygon points="860,1115 866,1103 1444,1103 1450,1115 1444,1127 866,1127" fill="#fff7ed" stroke="#111827" stroke-width="1.4"/>
+<circle cx="880" cy="1115" r="9" fill="#111827"/>
+<text x="880" y="1119" class="t xs" text-anchor="middle" style="fill:#ffffff;font-weight:700">4</text>
+<text x="1155.0" y="1119" class="t xs" text-anchor="middle" >Wort aus dem Gerät</text>
+<polygon points="1450,1115 1456,1103 1554,1103 1560,1115 1554,1127 1456,1127" fill="url(#hatch)" stroke="#111827" stroke-width="1.4"/>
+<polygon points="230,1155 236,1143 329,1143 335,1155 329,1167 236,1167" fill="#ffffff" stroke="#111827" stroke-width="1.4"/>
+<text x="282.5" y="1159" class="t xs" text-anchor="middle" >alt</text>
+<polygon points="335,1155 341,1143 924,1143 930,1155 924,1167 341,1167" fill="url(#hatch)" stroke="#111827" stroke-width="1.4"/>
+<polygon points="930,1155 936,1143 1449,1143 1455,1155 1449,1167 936,1167" fill="#fff7ed" stroke="#111827" stroke-width="1.4"/>
+<circle cx="950" cy="1155" r="9" fill="#111827"/>
+<text x="950" y="1159" class="t xs" text-anchor="middle" style="fill:#ffffff;font-weight:700">5</text>
+<text x="1192.5" y="1159" class="t xs" text-anchor="middle" >= readdata</text>
+<polygon points="1455,1155 1461,1143 1554,1143 1560,1155 1554,1167 1461,1167" fill="url(#hatch)" stroke="#111827" stroke-width="1.4"/>
+<polygon points="230,1195 236,1183 1414,1183 1420,1195 1414,1207 236,1207" fill="#ffffff" stroke="#111827" stroke-width="1.4"/>
+<text x="825.0" y="1199" class="t xs" text-anchor="middle" >alter Inhalt (bleibt den ganzen Takt stehen)</text>
+<polygon points="1420,1195 1426,1183 1426,1183 1432,1195 1426,1207 1426,1207" fill="url(#hatch)" stroke="#111827" stroke-width="1.4"/>
+<polygon points="1432,1195 1438,1183 1554,1183 1560,1195 1554,1207 1438,1207" fill="#fff7ed" stroke="#111827" stroke-width="1.4"/>
+<circle cx="1452" cy="1195" r="9" fill="#111827"/>
+<text x="1452" y="1199" class="t xs" text-anchor="middle" style="fill:#ffffff;font-weight:700">6</text>
+<text x="1496.0" y="1199" class="t xs" text-anchor="middle" >neu</text>
+<line x1="320" y1="1232" x2="930" y2="1232" stroke="#374151" stroke-width="1.4" marker-start="url(#arrr)" marker-end="url(#arrr)"/>
+<text x="625" y="1227" class="t xs" text-anchor="middle" >kombinatorische Laufzeit: ROM → ControlUnit/Register → ALU → Dekoder → Gerät → Lese-Mux</text>
+<line x1="930" y1="1232" x2="1420" y2="1232" stroke="#374151" stroke-width="1.4" marker-start="url(#arrr)" marker-end="url(#arrr)"/>
+<text x="1175" y="1227" class="t xs" text-anchor="middle" >Reserve: alles stabil, warten auf die Flanke</text>
+<circle cx="49" cy="1258" r="9" fill="#111827"/>
+<text x="49" y="1262" class="t xs" text-anchor="middle" style="fill:#ffffff;font-weight:700">1</text>
+<text x="66" y="1262" class="t xs" >Flanke k: Der PC übernimmt die Adresse des lw.</text>
+<circle cx="49" cy="1280" r="9" fill="#111827"/>
+<text x="49" y="1284" class="t xs" text-anchor="middle" style="fill:#ffffff;font-weight:700">2</text>
+<text x="66" y="1284" class="t xs" >ROM liefert den Befehl, die ControlUnit setzt die Steuersignale, das Register_File liefert $s0.</text>
+<circle cx="49" cy="1302" r="9" fill="#111827"/>
+<text x="49" y="1306" class="t xs" text-anchor="middle" style="fill:#ffffff;font-weight:700">3</text>
+<text x="66" y="1306" class="t xs" >Die ALU rechnet $s0 + 4, das Ergebnis liegt sofort auf address.</text>
+<circle cx="829" cy="1258" r="9" fill="#111827"/>
+<text x="829" y="1262" class="t xs" text-anchor="middle" style="fill:#ffffff;font-weight:700">4</text>
+<text x="846" y="1262" class="t xs" >Dein Teil: Der Dekoder setzt cs, das Gerät liefert rdata, der Lese-Mux legt es auf readdata.</text>
+<circle cx="829" cy="1280" r="9" fill="#111827"/>
+<text x="829" y="1284" class="t xs" text-anchor="middle" style="fill:#ffffff;font-weight:700">5</text>
+<text x="846" y="1284" class="t xs" >Der MemtoReg-Mux leitet readdata an WD3 des Register_File weiter.</text>
+<circle cx="829" cy="1302" r="9" fill="#111827"/>
+<text x="829" y="1306" class="t xs" text-anchor="middle" style="fill:#ffffff;font-weight:700">6</text>
+<text x="846" y="1306" class="t xs" >Flanke k+1: Das Register_File speichert $t0, der PC übernimmt PC+4. Bei sw übernähme hier das Gerät writedata.</text>
+<text x="30" y="1350" class="t h2" >C · Steuersignale je Befehl (aus MainDecoder.vhd, Reihenfolge wie controls(8 downto 2))</text>
+<rect x="40" y="1364" width="1124" height="189" rx="4" class="sub" />
+<rect x="40" y="1364" width="1124" height="27" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.3" rx="4"/>
+<text x="125.0" y="1382" class="t xs" text-anchor="middle" font-weight="700">Befehl</text>
+<text x="249.0" y="1382" class="t xs ctl" text-anchor="middle" font-weight="700">RegWrite</text>
+<text x="321.0" y="1382" class="t xs ctl" text-anchor="middle" font-weight="700">RegDst</text>
+<text x="387.0" y="1382" class="t xs ctl" text-anchor="middle" font-weight="700">ALUSrc</text>
+<text x="453.0" y="1382" class="t xs ctl" text-anchor="middle" font-weight="700">Branch</text>
+<text x="526.0" y="1382" class="t xs ctl" text-anchor="middle" font-weight="700">MemWrite</text>
+<text x="608.0" y="1382" class="t xs ctl" text-anchor="middle" font-weight="700">MemtoReg</text>
+<text x="678.0" y="1382" class="t xs ctl" text-anchor="middle" font-weight="700">Jump</text>
+<text x="741.0" y="1382" class="t xs" text-anchor="middle" font-weight="700">ALU</text>
+<text x="894.0" y="1382" class="t xs" text-anchor="middle" font-weight="700">auf address liegt</text>
+<text x="1088.0" y="1382" class="t xs" text-anchor="middle" font-weight="700">readdata genutzt?</text>
+<line x1="40" y1="1391" x2="1164" y2="1391" stroke="#d1d5db" stroke-width="1"/>
+<text x="50" y="1409" class="t s" font-weight="700">add, sub, and, or, slt</text>
+<text x="249.0" y="1409" class="t s" text-anchor="middle"  font-weight="700">1</text>
+<text x="321.0" y="1409" class="t s" text-anchor="middle"  font-weight="700">1</text>
+<text x="387.0" y="1409" class="t s" text-anchor="middle" >0</text>
+<text x="453.0" y="1409" class="t s" text-anchor="middle" >0</text>
+<text x="526.0" y="1409" class="t s" text-anchor="middle" >0</text>
+<text x="608.0" y="1409" class="t s" text-anchor="middle" >0</text>
+<text x="678.0" y="1409" class="t s" text-anchor="middle" >0</text>
+<text x="741.0" y="1409" class="t s" text-anchor="middle" >funct</text>
+<text x="894.0" y="1409" class="t s" text-anchor="middle" >rs ∘ rt (Rechenergebnis)</text>
+<text x="1088.0" y="1409" class="t s" text-anchor="middle" >nein</text>
+<line x1="40" y1="1418" x2="1164" y2="1418" stroke="#d1d5db" stroke-width="1"/>
+<text x="50" y="1436" class="t s" font-weight="700">addi</text>
+<text x="249.0" y="1436" class="t s" text-anchor="middle"  font-weight="700">1</text>
+<text x="321.0" y="1436" class="t s" text-anchor="middle" >0</text>
+<text x="387.0" y="1436" class="t s" text-anchor="middle"  font-weight="700">1</text>
+<text x="453.0" y="1436" class="t s" text-anchor="middle" >0</text>
+<text x="526.0" y="1436" class="t s" text-anchor="middle" >0</text>
+<text x="608.0" y="1436" class="t s" text-anchor="middle" >0</text>
+<text x="678.0" y="1436" class="t s" text-anchor="middle" >0</text>
+<text x="741.0" y="1436" class="t s" text-anchor="middle" >+</text>
+<text x="894.0" y="1436" class="t s" text-anchor="middle" >rs + imm</text>
+<text x="1088.0" y="1436" class="t s" text-anchor="middle" >nein</text>
+<rect x="41" y="1445" width="1122" height="27" fill="#fff7ed"/>
+<line x1="40" y1="1445" x2="1164" y2="1445" stroke="#d1d5db" stroke-width="1"/>
+<text x="50" y="1463" class="t s" font-weight="700">lw</text>
+<text x="249.0" y="1463" class="t s" text-anchor="middle"  font-weight="700">1</text>
+<text x="321.0" y="1463" class="t s" text-anchor="middle" >0</text>
+<text x="387.0" y="1463" class="t s" text-anchor="middle"  font-weight="700">1</text>
+<text x="453.0" y="1463" class="t s" text-anchor="middle" >0</text>
+<text x="526.0" y="1463" class="t s" text-anchor="middle" >0</text>
+<text x="608.0" y="1463" class="t s" text-anchor="middle"  font-weight="700">1</text>
+<text x="678.0" y="1463" class="t s" text-anchor="middle" >0</text>
+<text x="741.0" y="1463" class="t s" text-anchor="middle" >+</text>
+<text x="894.0" y="1463" class="t s" text-anchor="middle" >rs + imm → Lese-Adresse</text>
+<text x="1088.0" y="1463" class="t s" text-anchor="middle" >ja → Register rt</text>
+<rect x="41" y="1472" width="1122" height="27" fill="#f5f3ff"/>
+<line x1="40" y1="1472" x2="1164" y2="1472" stroke="#d1d5db" stroke-width="1"/>
+<text x="50" y="1490" class="t s" font-weight="700">sw</text>
+<text x="249.0" y="1490" class="t s" text-anchor="middle" >0</text>
+<text x="321.0" y="1490" class="t s" text-anchor="middle" >0</text>
+<text x="387.0" y="1490" class="t s" text-anchor="middle"  font-weight="700">1</text>
+<text x="453.0" y="1490" class="t s" text-anchor="middle" >0</text>
+<text x="526.0" y="1490" class="t s" text-anchor="middle"  font-weight="700">1</text>
+<text x="608.0" y="1490" class="t s" text-anchor="middle" >0</text>
+<text x="678.0" y="1490" class="t s" text-anchor="middle" >0</text>
+<text x="741.0" y="1490" class="t s" text-anchor="middle" >+</text>
+<text x="894.0" y="1490" class="t s" text-anchor="middle" >rs + imm → Schreib-Adresse</text>
+<text x="1088.0" y="1490" class="t s" text-anchor="middle" >nein (writedata = rt)</text>
+<line x1="40" y1="1499" x2="1164" y2="1499" stroke="#d1d5db" stroke-width="1"/>
+<text x="50" y="1517" class="t s" font-weight="700">beq</text>
+<text x="249.0" y="1517" class="t s" text-anchor="middle" >0</text>
+<text x="321.0" y="1517" class="t s" text-anchor="middle" >0</text>
+<text x="387.0" y="1517" class="t s" text-anchor="middle" >0</text>
+<text x="453.0" y="1517" class="t s" text-anchor="middle"  font-weight="700">1</text>
+<text x="526.0" y="1517" class="t s" text-anchor="middle" >0</text>
+<text x="608.0" y="1517" class="t s" text-anchor="middle" >0</text>
+<text x="678.0" y="1517" class="t s" text-anchor="middle" >0</text>
+<text x="741.0" y="1517" class="t s" text-anchor="middle" >−</text>
+<text x="894.0" y="1517" class="t s" text-anchor="middle" >rs − rt</text>
+<text x="1088.0" y="1517" class="t s" text-anchor="middle" >nein</text>
+<line x1="40" y1="1526" x2="1164" y2="1526" stroke="#d1d5db" stroke-width="1"/>
+<text x="50" y="1544" class="t s" font-weight="700">j</text>
+<text x="249.0" y="1544" class="t s" text-anchor="middle" >0</text>
+<text x="321.0" y="1544" class="t s" text-anchor="middle" >0</text>
+<text x="387.0" y="1544" class="t s" text-anchor="middle" >0</text>
+<text x="453.0" y="1544" class="t s" text-anchor="middle" >0</text>
+<text x="526.0" y="1544" class="t s" text-anchor="middle" >0</text>
+<text x="608.0" y="1544" class="t s" text-anchor="middle" >0</text>
+<text x="678.0" y="1544" class="t s" text-anchor="middle"  font-weight="700">1</text>
+<text x="741.0" y="1544" class="t s" text-anchor="middle" >+</text>
+<text x="894.0" y="1544" class="t s" text-anchor="middle" >beliebig (Bitfelder des Ziels)</text>
+<text x="1088.0" y="1544" class="t s" text-anchor="middle" >nein</text>
+<line x1="210" y1="1364" x2="210" y2="1553" stroke="#d1d5db" stroke-width="1"/>
+<line x1="288" y1="1364" x2="288" y2="1553" stroke="#d1d5db" stroke-width="1"/>
+<line x1="354" y1="1364" x2="354" y2="1553" stroke="#d1d5db" stroke-width="1"/>
+<line x1="420" y1="1364" x2="420" y2="1553" stroke="#d1d5db" stroke-width="1"/>
+<line x1="486" y1="1364" x2="486" y2="1553" stroke="#d1d5db" stroke-width="1"/>
+<line x1="566" y1="1364" x2="566" y2="1553" stroke="#d1d5db" stroke-width="1"/>
+<line x1="650" y1="1364" x2="650" y2="1553" stroke="#d1d5db" stroke-width="1"/>
+<line x1="706" y1="1364" x2="706" y2="1553" stroke="#d1d5db" stroke-width="1"/>
+<line x1="776" y1="1364" x2="776" y2="1553" stroke="#d1d5db" stroke-width="1"/>
+<line x1="1012" y1="1364" x2="1012" y2="1553" stroke="#d1d5db" stroke-width="1"/>
+<text x="40" y="1575" class="t xs" >Mux-Eingang 0 ist im Bild jeweils der obere (RegDst 0 → rt, 1 → rd). Bei RegWrite = 0 ist RegDst egal.</text>
+<text x="40" y="1592" class="t xs" >nop = 0x00000020 = add $0, $0, $0 (schreibt $0, das beim Lesen immer 0 liefert). Bei 0x00000000 und unbekannten</text>
+<text x="40" y="1609" class="t xs" >Opcodes sind die Steuersignale im Code undefiniert ("-").</text>
+<text x="40" y="1626" class="t xs" >Simulation: Register_File.vhd:42 hat process(a1, a2) ohne ram. Liest ein Befehl ein Register, das der vorige gerade</text>
+<text x="40" y="1643" class="t xs" >geschrieben hat, kann GHDL den alten Wert zeigen. Die Synthese ist nicht betroffen.</text>
+<rect x="1192" y="1364" width="380" height="262" rx="8" class="note" />
+<text x="1206" y="1386" class="t b" >Was das für die Schnittstelle heißt</text>
+<circle cx="1212" cy="1406" r="3" fill="#d97706"/>
+<text x="1222" y="1410" class="t xs" >address, writedata und memwrite kommen ohne Takt</text>
+<text x="1222" y="1426" class="t xs" >aus der CPU. Sie können während des Takts noch</text>
+<text x="1222" y="1442" class="t xs" >wechseln und sind erst vor der nächsten Flanke stabil.</text>
+<circle cx="1212" cy="1464" r="3" fill="#d97706"/>
+<text x="1222" y="1468" class="t xs" >readdata übernimmt die CPU nur bei lw, dann aber</text>
+<text x="1222" y="1484" class="t xs" >noch im selben Takt.</text>
+<circle cx="1212" cy="1506" r="3" fill="#d97706"/>
+<text x="1222" y="1510" class="t xs" >address trägt bei jedem Befehl einen Wert (Spalte</text>
+<text x="1222" y="1526" class="t xs" >„auf address liegt“). Lesen darf deshalb nichts</text>
+<text x="1222" y="1542" class="t xs" >verändern.</text>
+<circle cx="1212" cy="1564" r="3" fill="#d97706"/>
+<text x="1222" y="1568" class="t xs" >Gespeichert wird nur an der steigenden Flanke:</text>
+<text x="1222" y="1584" class="t xs" >PC, Register_File und bei sw das Gerät.</text>
+</svg>

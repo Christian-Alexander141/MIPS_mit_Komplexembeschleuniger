@@ -12,7 +12,7 @@ Projekt zur Anbindung eines Hardware-Beschleunigers für komplexe Zahlen an eine
 
 ---
 
-## 📌 Projektübersicht
+## Projektübersicht
 ### Gegebene Komponenten
 - **MIPS-CPU**: Bestehende Implementierung einer MIPS-Architektur (`MIPS/CPU`)
 - **Bus-System**: Logische Busstruktur laut Abbildung unten
@@ -20,18 +20,17 @@ Projekt zur Anbindung eines Hardware-Beschleunigers für komplexe Zahlen an eine
 ### Zu generierende Komponenten
 Beschleuniger, Bus-Anbindung, UART-Testblock und Speicherblock (siehe unten).
 
-#### 👤 Durch Mensch (Entwickler) zu implementieren:
+#### Durch Mensch (Entwickler) zu implementieren:
 - **Komplexzahl-Beschleuniger**: Hardware-Modul für Operationen mit komplexen Zahlen
 - **Bus-Anbindung**: Integration des Beschleunigers in das bestehende Bus-System
 - **UART-Testblock**: I/O-Einheit zum Laden von Assemblerskripten und Testen der Ausgaben
 - **Speicherblock**: Externer Speicher (nicht im ursprünglichen Design enthalten)
 ---
 
-## 🖼️ Architekturübersicht
+## Architekturübersicht
 
 ![Busstruktur](Busstruktur_logisch(1).svg)
-
-## 🏗️ Projektstruktur
+## Projektstruktur
 
 ```
 MIPS_mit_Komplexembeschleuniger/
@@ -56,7 +55,7 @@ das Gesamtsystem, Zeitdokumentation (Mensch / KI-Agent) und die KI-generierten K
 
 ---
 
-## 🧪 Versuchsablauf
+## Versuchsablauf
 
 ### Phase 1: Menschliche Implementierung
 1. **Aufgabenanalyse**: Anforderungen an den Komplexzahl-Beschleuniger definieren
@@ -71,7 +70,7 @@ das Gesamtsystem, Zeitdokumentation (Mensch / KI-Agent) und die KI-generierten K
    - Ausgaben über UART testen
 5. **Dokumentation**: Entwicklungszeit von Projektstart bis zum ersten erfolgreich durchgelaufenen Assemblerskript
 
-✅ **Abschlusskriterium**: Erfolgreicher Test aller geplanten Assembler-Operationen
+**Abschlusskriterium**: Erfolgreicher Test aller geplanten Assembler-Operationen
 
 ### Phase 2: KI-gestützte Implementierung (VHDL-Agent)
 1. **Aufgabenstellung**: Gleiche Anforderungen wie Phase 1
@@ -84,11 +83,11 @@ das Gesamtsystem, Zeitdokumentation (Mensch / KI-Agent) und die KI-generierten K
    - UART-basierte Verifikation
 5. **Dokumentation**: Entwicklungszeit von Aufgabenstellung bis zum besten Test
 
-✅ **Abschlusskriterium**: Erfolgreicher Test aller geplanten Operationen
+**Abschlusskriterium**: Erfolgreicher Test aller geplanten Operationen
 
 ---
 
-## 📊 Dokumentation
+## Dokumentation
 
 ### Zeiterfassung
 Beide Phasen werden detailliert dokumentiert:
@@ -111,7 +110,7 @@ Entwicklungsbegin Mensch 09.11.26: 11Uhr
 
 ---
 
-## 🔧 Technische Anforderungen
+## Technische Anforderungen
 
 ### Komplexzahl-Beschleuniger
 - **Funktionen**: Addition, Subtraktion, Multiplikation, Division komplexer Zahlen
@@ -132,7 +131,7 @@ Entwicklungsbegin Mensch 09.11.26: 11Uhr
 
 ---
 
-## 🚀 Deployment
+##  Deployment
 
 ### Tools
 - **Simulator**: GHDL (VHDL-2008) mit GTKWave zur Wellenformansicht

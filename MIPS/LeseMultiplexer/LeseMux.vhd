@@ -6,13 +6,13 @@ use ieee.std_logic_1164.all;
 
 entity LeseMux is
     port(
-        cs_ram         : in std_logic;
-        cs_komplex     : in std_logic;
-        cs_uart        : in std_logic;
+        cs_ram          : in std_logic;
+        cs_komplex      : in std_logic;
+        cs_uart         : in std_logic;
         rdata_ram       : in std_logic_vector(31 downto 0);
         rdate_komplex   : in std_logic_vector(31 downto 0);
         rdata_uart      : in std_logic_vector(31 downto 0);
-        read_data   : out std_logic_vector(31 downto 0)
+        read_data       : out std_logic_vector(31 downto 0)
     );
 end entity LeseMux;
 

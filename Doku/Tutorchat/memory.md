@@ -1,8 +1,9 @@
 # memory.md – Arbeitsstand MIPS mit Komplex-Beschleuniger
 
-Stand: **13.12.2026**. Hier steht alles, was bisher besprochen und entschieden wurde, damit die nächste
-Sitzung direkt weitermachen kann. Gesamtbild des SoC: [SoC_Gesamtuebersicht.svg](SoC_Gesamtuebersicht.svg),
-Ablauf in der CPU: [CPU_Ablauf.svg](CPU_Ablauf.svg). Protokoll der Sitzung vom 13.12.: Abschnitt 10.
+Stand: **17.12.2026**. Hier steht alles, was bisher besprochen und entschieden wurde, damit die nächste
+Sitzung direkt weitermachen kann. Gesamtbild des SoC: [SoC_Gesamtuebersicht.svg](../Grafiken/SoC_Gesamtuebersicht.svg),
+Ablauf in der CPU: [CPU_Ablauf.svg](../Grafiken/CPU_Ablauf.svg). Protokoll der Sitzung vom 13.12.: Abschnitt 10,
+vom 17.12. (Arbeitsteilung beim UART korrigiert): Abschnitt 11.
 
 ---
 
@@ -15,11 +16,14 @@ Ablauf in der CPU: [CPU_Ablauf.svg](CPU_Ablauf.svg). Protokoll der Sitzung vom 1
 - **Abnahme:** Mensch und Agent bekommen dieselbe Aufgabe. Beide Lösungen müssen dieselbe Golden Testbench bestehen
   und auf dem Arty S7-50 synthetisierbar sein.
 - **Abgabe: Mittwoch, 23.12.2026, 11:59 Uhr** (fest). Neben der Arbeit; durch Krankheitstage im Rückstand (Stand 13.12.).
-- **Arbeitsteilung (ab 13.12.2026):**
+- **Arbeitsteilung (ab 13.12.2026, korrigiert am 17.12.):**
   - **Du baust den SoC-Kern.** Das ist der gemessene Teil, den auch der Agent baut. Hier bleibt Claude Tutor:
     kein VHDL-Code, keine fertigen Lösungen, nur Konzepte, Fallstricke, Leitfragen.
-  - **Claude baut die vorgegebene Infrastruktur:** den UART-I/O-Baustein und „den Rest“ (Umfang siehe Abschnitt 3).
-    Sie ist für Mensch und Agent gleich, wird nicht gemessen und im KI-Verzeichnis angegeben, wie Spezifikation und
+  - **Du baust auch den UART-I/O-Baustein.** Hier hilft Claude ausführlicher: Konzepte und Timing im Detail,
+    Durchsicht deines Codes mit Hinweisen auf Datei und Zeile, Erklärung von Fehlermeldungen, Vorschläge für
+    Testfälle. **Den Code schreibst du**, du willst den Baustein vollständig verstehen.
+  - **Claude baut „den Rest“** der vorgegebenen Infrastruktur (Umfang noch zu bestätigen, siehe Abschnitt 3).
+    Er ist für Mensch und Agent gleich, wird nicht gemessen und im KI-Verzeichnis angegeben, wie Spezifikation und
     Emulator bei den Aufgaben 04/05.
 
 ---
@@ -33,8 +37,8 @@ Ablauf in der CPU: [CPU_Ablauf.svg](CPU_Ablauf.svg). Protokoll der Sitzung vom 1
 | 3 | Das **Programm kommt fest in den ROM**: Der Emulator exportiert `Instruction_Memory.vhd`, sie ersetzt die Originaldatei. Höchstens 128 Befehle. Kein UART-Lader. | Das ist die vorgesehene Nutzung (`-- Load here your software`). Ein Lader bräuchte einen beschreibbaren Befehlsspeicher, also eine CPU-Änderung. |
 | 4 | **Ausgabe über UART**, nicht über LEDs. | LEDs zeigen nur 1 Bit und helfen nicht bei der Fehlersuche. 7.6.2 kündigt die UART-Prüfung an, und der automatische Hardwaretest des Agenten braucht UART. |
 | 5 | **UART-Variante A:** Das Programm wartet auf ein beliebiges **Startbyte**, rechnet **feste Testfälle** aus dem ROM, sendet die **Ergebnisbytes** und hält mit `halt` an. Hardwaretest vom Typ `uart_exchange`. *(Empfohlen und nach Erklärung angenommen; kurz bestätigen.)* | Die Simulation prüft die Breite (viele Operanden, volle 32 Bit). Der Board-Test muss nur zeigen, dass die synthetisierte Hardware funktioniert. |
-| 6 | Als UART-Baustein dient die **`uart.vhd`-Vorlage aus vhdl-agent**: vorgegeben, unverändert, für beide gleich. | Kein eigener UART nötig. |
-| 7 | **Arbeitsteilung (13.12.):** Mensch = Agent = **SoC-Kern**. Der UART-I/O-Baustein (Vorlage + Registerschnittstelle) und die übrige Infrastruktur baut Claude; sie ist für beide vorgegeben. | Abgabe am 23.12. ist fest. Ursprünglich war ohnehin nur das SoC als Aufgabe gedacht. |
+| 6 | Als UART-Baustein dient die **`uart.vhd`-Vorlage aus vhdl-agent**: vorgegeben, unverändert, für beide gleich. **Bestätigt am 17.12.:** Vorlage unverändert, deinen Registerblock (UART-I/O) baust du drumherum. Die Vorlage gehen wir gemeinsam durch, damit du sie vollständig verstehst. | Kein eigener UART nötig. |
+| 7 | **Arbeitsteilung (13.12.):** Mensch = Agent = **SoC-Kern**. Die übrige Infrastruktur baut Claude; sie ist für beide vorgegeben. **Korrektur 17.12.:** Den UART-I/O-Baustein baust du selbst, Claude hilft dabei ausführlicher als beim Kern, schreibt aber keinen Code. **Entschieden 17.12.:** Der UART-I/O gehört zur gemessenen Aufgabe, **auch der Agent baut ihn**. Vorgabe für den Agenten ist **nur die CPU**. Die `uart.vhd`-Vorlage hat der Agent ohnehin in seinen Templates; dass du dieselbe Vorlage nutzt, in der Arbeit erwähnen. | Abgabe am 23.12. ist fest. Ursprünglich war ohnehin nur das SoC als Aufgabe gedacht. |
 
 **Verworfen:** Variante B, bei der der PC die Operanden über UART schickt. Ohne Schiebebefehl kostet das Zusammensetzen
 von Bytes zu Zahlen grob 30 Befehle je Operand, die Grenze von 128 Befehlen wird eng, und das Protokoll lässt viel
@@ -47,7 +51,7 @@ Spielraum für Mehrdeutigkeit (siehe die Unschärfe beim Laderahmen in Aufgabe 0
 
 | Punkt | Empfehlung | Warum |
 |---|---|---|
-| Aufgabenumfang (Mensch = Agent) | alles außer der CPU: `soc_top`, Takt/Reset, Adressdekoder, Lese-Multiplexer, RAM, CMUL, UART-I/O (im Schaubild blau). Alternative: nur CMUL. | passt zur README und zu 7.6.2 („in Prozessorsystem integrieren“); prüft auch die Integration |
+| Aufgabenumfang (Mensch = Agent) **– bestätigt am 17.12.** | alles außer der CPU: `soc_top`, Takt/Reset, Adressdekoder, Lese-Multiplexer, RAM, CMUL, UART-I/O (im Schaubild blau). Alternative: nur CMUL. | passt zur README und zu 7.6.2 („in Prozessorsystem integrieren“); prüft auch die Integration |
 | Zahlenformat | Ganzzahl, `fracBits = 0` | kein Schieben, kein Runden |
 | Golden Testbench | prüft das **Endergebnis** (UART-Antwort, RAM), **nicht** den Bus-Trace Takt für Takt | Die Latenz kann man dann frei wählen, und es gibt keinen Streit um einen Takt früher oder später |
 | Takt | 12 MHz direkt (Pin F14), kein Taktteiler | Eine Single-Cycle-CPU schafft 100 MHz kaum |
@@ -60,10 +64,7 @@ Spielraum für Mehrdeutigkeit (siehe die Unschärfe beim Laderahmen in Aufgabe 0
 ## 3. Offene Punkte für die nächste Sitzung
 
 1. ~~**Variante A und Aufgabenumfang** bestätigen.~~ Erledigt am 13.12.: Entscheidung 7, UART bleibt (Variante A).
-2. **UART-I/O spezifizieren** (Vorschlag vom 13.12. in Abschnitt 10, noch zu bestätigen):
-   - Adresse unter 0x8000.
-   - Register „Byte empfangen?“, „Sender frei?“ und „Byte senden“.
-   - Das Flag „Byte empfangen“ darf **nicht durch einen Lesezugriff** gelöscht werden.
+2. **UART-I/O bauen (du, Claude als Tutor):** Die Registerkarte steht (Vorschlag aus 10.4, Adresse `0x7F20–0x7F2F` im Dekoder). Entschieden: Vorlage (`templates.py`, `UART_VHDL_T`, Zeilen 719–872) plus dein Registerblock (Entscheidung 6). Siehe Abschnitt 11.
 3. **Generics durch `soc_top` führen:** `CLOCK_FREQ_HZ` und `BAUD_RATE` der Vorlage, damit die Simulation mit hoher Baudrate läuft. Ihre Namen gehören in die Spezifikation.
 4. **Entity- und Portnamen von `soc_top`** fest vorgeben. 13 von 20 Fehlschlägen des Multi-Agenten-Systems kamen von umbenannten Entities (7.5.6).
 5. **Werkzeugkette klären:**
@@ -106,7 +107,7 @@ Der alte Plan (Wochen bis 13./20./27.12.) ist überholt: Der 27.12. lag nach der
 
 ## 5. Architektur (Stand 06.12.2026)
 
-Siehe [SoC_Gesamtuebersicht.svg](SoC_Gesamtuebersicht.svg). Der ältere Grobentwurf liegt in `Busstruktur_logisch(1).svg`.
+Siehe [SoC_Gesamtuebersicht.svg](../Grafiken/SoC_Gesamtuebersicht.svg). Der ältere Grobentwurf liegt in `Busstruktur_logisch(1).svg`.
 
 **Bus:**
 - **Master:** nur die CPU.
@@ -124,7 +125,7 @@ Siehe [SoC_Gesamtuebersicht.svg](SoC_Gesamtuebersicht.svg). Der ältere Grobentw
 |---|---|
 | `0x00000000 – 0x00000FFF` | RAM, 4 KiB |
 | `0x00007F00 – 0x00007F1F` | CMUL, 8 Register |
-| `0x00007F20 – 0x00007F2F` | UART-I/O, 4 Register (Vorschlag vom 13.12., noch zu bestätigen) |
+| `0x00007F20 – 0x00007F2F` | UART-I/O, 4 Register (Vorschlag in 10.4, baust du) |
 
 Alle Adressen liegen unter `0x8000`. Die CPU hat kein `lui`/`ori`, also bildet `addi` die Adressen mit einem
 vorzeichenerweiterten 16-Bit-Immediate.
@@ -208,19 +209,20 @@ vorzeichenerweiterten 16-Bit-Immediate.
 
 | Was | Wo |
 |---|---|
-| Gesamtschaubild | [SoC_Gesamtuebersicht.svg](SoC_Gesamtuebersicht.svg) |
+| Gesamtschaubild | [SoC_Gesamtuebersicht.svg](../Grafiken/SoC_Gesamtuebersicht.svg) |
 | Busschaubild (älterer Entwurf) | `Busstruktur_logisch(1).svg` |
-| CPU-Ablauf (Datenpfad, Takt, Steuersignale) | [CPU_Ablauf.svg](CPU_Ablauf.svg) |
-| Vorgegebene CPU | [MIPS/CPU/](../MIPS/CPU/) (Entity `MIPS` in `DataPath.vhd`) |
-| Toplevel (noch Democode) | [MIPS/soc_top.vhd](../MIPS/soc_top.vhd) |
-| Adressdekoder (deine Umsetzung, in Arbeit) | [MIPS/Adressdecoder/adressdecoder.vhd](../MIPS/Adressdecoder/adressdecoder.vhd) |
-| Lese-Multiplexer (deine Umsetzung, in Arbeit) | [MIPS/LeseMultiplexer/LeseMux.vhd](../MIPS/LeseMultiplexer/LeseMux.vhd) |
-| RAM (deine Umsetzung, in Arbeit) | [MIPS/RAM/](../MIPS/RAM/) (`generic_sram.vhd`, `SRAM.vhd`) |
-| Eigener UART mit Programmlader (durch Entscheidung 7 überholt) | [MIPS/UART/UART.vhd](../MIPS/UART/UART.vhd) |
+| CPU-Ablauf (Datenpfad, Takt, Steuersignale) | [CPU_Ablauf.svg](../Grafiken/CPU_Ablauf.svg) |
+| Vorgegebene CPU | [MIPS/CPU/](../../MIPS/CPU/) (Entity `MIPS` in `DataPath.vhd`) |
+| Toplevel (noch Democode) | [MIPS/soc_top.vhd](../../MIPS/soc_top.vhd) |
+| Adressdekoder (deine Umsetzung, in Arbeit) | [MIPS/Adressdecoder/adressdecoder.vhd](../../MIPS/Adressdecoder/adressdecoder.vhd) |
+| Lese-Multiplexer (deine Umsetzung, in Arbeit) | [MIPS/LeseMultiplexer/LeseMux.vhd](../../MIPS/LeseMultiplexer/LeseMux.vhd) |
+| RAM (deine Umsetzung, in Arbeit) | [MIPS/RAM/](../../MIPS/RAM/) (`generic_sram.vhd`, `SRAM.vhd`) |
+| UART-Kern = Vorlage, auf deinen Wunsch am 18.12. von Claude eingefügt; Code unverändert, nur Herkunftskommentare `-- [Vorlage]` ergänzt (dein alter Sender-Entwurf: Commit `8ca587d`) | [MIPS/UART/UART.vhd](../../MIPS/UART/UART.vhd) |
+| UART-Vorlage des Agenten | `vhdl-agent/Schaltungsagent/src/domain_plugins/vhdl/templates.py`, Konstante `UART_VHDL_T` |
 | Abgabe-Leitfaden der Hochschule | `~/Downloads/Leitfaden für Ihre Abgabe.pdf` |
 | Emulator | `~/Dokumente/Github/MIPS_Emulator` (README, `src/bus/MemoryMap.java`, `src/accelerator/ComplexMultiplier.java`, `export/`) |
 | Agent | `~/Dokumente/Github/vhdl-agent` (`docs/Aufgabe04_Mini-CPU.pdf`, `docs/Aufgabe05_Ben-Eater-8Bit.pdf`, `Schaltungsagent/src/agents/hardware_test.py`, `Schaltungsagent/src/domain_plugins/vhdl/templates.py`, `Schaltungsagent/src/knowledge/skills/arty-s7-50-board/SKILL.md`) |
-| Bachelorarbeit | [Bachelorarbeit_ueberarbeitet(1).pdf](<Bachelorarbeit_ueberarbeitet(1).pdf>) (19.10., 62 S.; ob aktuell, ist offen) |
+| Bachelorarbeit | [Bachelorarbeit_ueberarbeitet(1).pdf](<../Bachelor/Bachelorarbeit_ueberarbeitet(1).pdf>) (19.10., 62 S.; ob aktuell, ist offen) |
 
 ---
 
@@ -240,6 +242,13 @@ vorzeichenerweiterten 16-Bit-Immediate.
   - Tutor-Sitzung zu Lese-Multiplexer, `readdata`, Chip Select und Adressdekoder.
   - `CPU_Ablauf.svg` erstellt.
   - `memory.md` und die Schaubilder liegen jetzt in `Doku/`.
+- **17.12.2026** (Details in Abschnitt 11):
+  - Claude hat den UART-I/O fälschlich selbst gebaut. Du hast die Dateien gelöscht; Schaubild und Notizen sind zurückgesetzt.
+  - Arbeitsteilung korrigiert: Den UART-I/O baust du, Claude hilft als Tutor (Entscheidung 7).
+- **18.12.2026:**
+  - `memory.md` liegt jetzt in `Doku/Tutorchat/`, Schaubilder in `Doku/Grafiken/`, Arbeit in `Doku/Bachelor/`; Links angepasst.
+  - Entschieden: Vorlage als UART-Kern; Agent baut den UART-I/O auch, Vorgabe nur die CPU.
+  - Vorlage in `MIPS/UART/UART.vhd` eingefügt (Code identisch zur Vorlage, per diff geprüft; GHDL-Analyse ok).
 
 ---
 
@@ -315,7 +324,7 @@ vorzeichenerweiterten 16-Bit-Immediate.
 - **Chip Select erklärt:** ein Bit pro Gerät, erzeugt vom Adressdekoder aus den **oberen** Adressbits. Die mittleren
   Bits wählen das Wort im Gerät, die untersten zwei das Byte. `cs` wird für das Schreiben (nur bei `memwrite` = 1 und
   `cs` = 1) und für die Auswahl im Lese-Multiplexer gebraucht.
-- **Diagramm erstellt:** [CPU_Ablauf.svg](CPU_Ablauf.svg) mit drei Teilen:
+- **Diagramm erstellt:** [CPU_Ablauf.svg](../Grafiken/CPU_Ablauf.svg) mit drei Teilen:
   - A: Datenpfad, `lw`-Weg orange hinterlegt.
   - B: Zeitverlauf eines `lw` von Flanke zu Flanke.
   - C: Steuersignale je Befehl aus `MainDecoder.vhd`.
@@ -368,3 +377,30 @@ vorzeichenerweiterten 16-Bit-Immediate.
 - Titelfreigabe klären.
 - Deutsche Kurzfassung ergänzen.
 - Unterschriebene Erklärung einscannen.
+
+---
+
+## 11. Sitzung 17.12.2026: Arbeitsteilung beim UART korrigiert
+
+- **Was passiert ist:** Claude hat den UART-I/O-Baustein nach der Notiz vom 13.12. selbst gebaut. Das war falsch.
+  Du hast die Dateien gelöscht, Claude hat Schaubild und diese Notizen zurückgesetzt.
+- **Neue Regel:** Den UART-I/O baust du selbst und willst ihn vollständig verstehen. Claude hilft ausführlicher als
+  beim SoC-Kern (Konzepte, Timing, Code-Durchsicht mit Zeilenhinweisen, Fehlermeldungen, Testideen), schreibt aber
+  keinen Code. Siehe Abschnitt 0 und Entscheidung 7.
+- **Befund für die Arbeit (betrifft die Vorlage des Agenten, nicht deine Lösung):** Die `uart.vhd`-Vorlage führt
+  `uart_rx` ohne Synchronisierstufe in ihre Steuerlogik. Am Board ist dann Metastabilität möglich, in der Simulation
+  sieht man das nicht. Das betrifft auch Aufgabe 05. → Unter Einschränkungen nennen.
+
+### 11.1 Nächste Schritte
+
+**Für dich (Claude als Tutor):**
+- ~~**Entscheidung 6:** Vorlage oder eigener UART-Kern?~~ Vorlage (17.12.).
+- ~~**Entscheidung 7, offen:** Baut der Agent den UART-I/O auch?~~ Ja, Teil von Aufgabe 06; Vorgabe nur die CPU (17.12.).
+- **UART-I/O bauen** nach der Registerkarte aus 10.4.
+- **Adressdekoder:** Latch-Falle aus 10.6 beachten.
+
+**Für Claude (Infrastruktur, Umfang noch zu bestätigen):**
+- **Testprogramm** (Python, Variante A). Es braucht ein UART-Modell im Emulator; deine Freigabe zur Emulator-Änderung steht noch aus.
+- **XDC:** 12 MHz an F14, BTN0, V12/R12.
+- **Golden Testbench** auf `soc_top`-Ebene.
+- **Entwurf des Aufgabentexts** für den Agenten.

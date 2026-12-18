@@ -2,40 +2,6 @@ library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
--- =====================================================================
--- Beschleuniger fuer komplexe Multiplikation (Variante 1)
--- Struktur nach Skizze: Steuerwerk + Rechenwerk (complexmult) + Register
---
--- Datenformat auf dem Datenbus (32 Bit):
---   write (sw):  data_in(7 downto 4) = z1 = Re(7..6) | Im(5..4)   je 2 Bit signed
---                data_in(3 downto 0) = z2 = Re(3..2) | Im(1..0)
---                Bits 31..8 werden ignoriert.
---   read  (lw):  data_out(31)        = Statusbit ('1' = Ergebnis gueltig)
---                data_out(7 downto 4)= Re(z3)  4 Bit signed
---                data_out(3 downto 0)= Im(z3)  4 Bit signed
---                Bits 30..8 = 0
---
--- Anschluss an den MIPS-Bus (Bild "Busstruktur"):
---   address  <= ADA  (Adressbus, aluout der CPU)
---   data_in  <= DPA  (writedata)
---   write    <= memwrite
---   read     <= not memwrite   -- der Steuerbus hat nur memwrite; ein lw ist
---                              -- jeder Zugriff ohne memwrite. Ob die CPU das
---                              -- Datum nutzt, entscheidet sie selbst (memtoreg).
---   readdata <= data_out, wenn address = BASE_ADDR, sonst RAM/UART
---              (Lesemultiplexer im Top-Level; data_out ist '0', wenn der
---               Beschleuniger nicht adressiert ist, daher geht auch ODER)
---
--- Statusbit: Der Bus hat keine Wait/Ready-Leitung. Deshalb steckt das
--- Statusbit zusaetzlich in Bit 31 von data_out und ist per lw lesbar.
--- Der Port "statusbit" (wie in der Skizze) ist nur fuer Simulation/Debug.
---
---   Ausbau Variante 2 (SRAM wie in der Skizze):
---   z3 zusaetzlich auf data_in einer sram-Instanz fuehren, das Steuerwerk
---   erzeugt deren write und Adresse (z.B. Schreibzeiger), und ein zweiter
---   Adressbereich waehlt beim Lesen zwischen Register und SRAM.
--- =====================================================================
-
 entity beschleuniger is
     generic (
         BASE_ADDR : std_logic_vector(31 downto 0) := x"00000400"

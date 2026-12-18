@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="910" viewBox="0 0 1400 910">
+  <defs>
+    <style>
+      .t  { font-family: 'DejaVu Sans', Arial, Helvetica, sans-serif; fill: #111827; }
+      .h1 { font-size: 22px; font-weight: 700; }
+      .b  { font-size: 13px; font-weight: 700; }
+      .s  { font-size: 12px; }
+      .xs { font-size: 11px; fill: #374151; }
+      .i  { font-style: italic; }
+      .m  { text-anchor: middle; }
+      .e  { text-anchor: end; }
+      .warn { fill: #b91c1c; }
+      .csl  { fill: #7c3aed; }
+      .given { fill: #eef0f3; stroke: #6b7280; stroke-width: 2; }
+      .task  { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.8; }
+      .logic { fill: #ffffff; stroke: #3b82f6; stroke-width: 1.4; stroke-dasharray: 6 4; }
+      .tool  { fill: #ffffff; stroke: #9ca3af; stroke-width: 1.4; }
+      .q     { fill: #fffbeb; stroke: #d97706; stroke-width: 1.4; stroke-dasharray: 4 3; }
+      .port  { fill: #ffffff; stroke: #1d4ed8; stroke-width: 1.4; }
+      .wire  { stroke: #1f2937; stroke-width: 1.8; fill: none; }
+      .wcs   { stroke: #7c3aed; stroke-width: 1.8; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrcs" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="910" fill="#ffffff"/>
+
+  <!-- Titel -->
+  <text x="30" y="40" class="t h1">UART-I/O (uart_io): Anschlüsse nach außen und innen</text>
+  <text x="30" y="62" class="t s">Blau = deine Arbeit (MIPS/UART/uart_io.vhd) · Grau = Vorlage, unverändert (MIPS/UART/UART.vhd) · Weiß = Umgebung in soc_top · Stand 18.12.2026</text>
+
+  <!-- ===== Block uart_io ===== -->
+  <rect x="360" y="95" width="740" height="630" rx="10" class="task"/>
+  <text x="380" y="120" class="t b">uart_io · dein Registerblock</text>
+  <text x="380" y="137" class="t xs">Rand des Kastens = Ports der Entity · innen = Signale der Architecture</text>
+
+  <!-- ===== Umgebung links (soc_top) ===== -->
+  <rect x="30" y="128" width="220" height="44" rx="6" class="tool"/>
+  <text x="140" y="147" class="t b m">Generics von soc_top</text>
+  <text x="140" y="163" class="t xs m">CLOCK_FREQ_HZ · BAUD_RATE</text>
+
+  <rect x="30" y="184" width="220" height="44" rx="6" class="tool"/>
+  <text x="140" y="203" class="t b m">Takt &amp; Reset</text>
+  <text x="140" y="219" class="t xs m">12 MHz (F14) · BTN0 (G15)</text>
+
+  <rect x="30" y="278" width="220" height="44" rx="6" class="tool"/>
+  <text x="140" y="297" class="t b m">Adressdekoder</text>
+  <text x="140" y="313" class="t xs m">cs_uart für 0x7F20 – 0x7F2F</text>
+
+  <rect x="30" y="340" width="220" height="130" rx="6" class="tool"/>
+  <text x="140" y="362" class="t b m">CPU (MIPS)</text>
+  <text x="140" y="378" class="t xs m">vorgegeben, unverändert</text>
+
+  <rect x="30" y="590" width="220" height="44" rx="6" class="tool"/>
+  <text x="140" y="609" class="t b m">Lese-Multiplexer</text>
+  <text x="140" y="625" class="t xs m">→ readdata der CPU</text>
+
+  <!-- Generics: links rein, bis über die Vorlage, dann runter -->
+  <polyline points="250,150 960,150 960,300" class="wire" marker-end="url(#arr)"/>
+  <text x="262" y="143" class="t xs">Generics</text>
+  <text x="700" y="167" class="t xs i m">nur durchreichen</text>
+
+  <!-- clk, rst: an Logik und Vorlage -->
+  <polyline points="250,206 870,206 870,300" class="wire" marker-end="url(#arr)"/>
+  <line x1="585" y1="206" x2="585" y2="250" class="wire" marker-end="url(#arr)"/>
+  <circle cx="585" cy="206" r="3.5" fill="#1f2937"/>
+  <text x="262" y="199" class="t xs">clk, rst</text>
+
+  <!-- Bus-Seite -->
+  <line x1="250" y1="300" x2="450" y2="300" class="wcs" marker-end="url(#arrcs)"/>
+  <text x="262" y="293" class="t xs csl">cs_uart</text>
+
+  <line x1="250" y1="400" x2="450" y2="400" class="wire" marker-end="url(#arr)"/>
+  <text x="262" y="393" class="t xs">memwrite ①</text>
+
+  <line x1="250" y1="425" x2="450" y2="425" class="wire" marker-end="url(#arr)"/>
+  <text x="262" y="418" class="t xs">address (32)</text>
+
+  <line x1="250" y1="450" x2="450" y2="450" class="wire" marker-end="url(#arr)"/>
+  <text x="262" y="443" class="t xs">writedata (32)</text>
+
+  <line x1="450" y1="612" x2="250" y2="612" class="wire" marker-end="url(#arr)"/>
+  <text x="262" y="605" class="t xs">rdata (32)</text>
+
+  <text x="140" y="500" class="t xs m">kein Lesesignal ②</text>
+  <text x="140" y="516" class="t xs m">kein Status-Ausgang ③</text>
+
+  <!-- Port-Markierungen links -->
+  <rect x="356" y="146" width="8" height="8" class="port"/>
+  <rect x="356" y="202" width="8" height="8" class="port"/>
+  <rect x="356" y="296" width="8" height="8" class="port"/>
+  <rect x="356" y="396" width="8" height="8" class="port"/>
+  <rect x="356" y="421" width="8" height="8" class="port"/>
+  <rect x="356" y="446" width="8" height="8" class="port"/>
+  <rect x="356" y="608" width="8" height="8" class="port"/>
+
+  <!-- ===== Deine Logik ===== -->
+  <rect x="450" y="250" width="270" height="420" rx="8" class="logic"/>
+  <text x="585" y="275" class="t b m">Deine Logik</text>
+  <text x="464" y="302" class="t xs" font-weight="700">Register (Offset · Name)</text>
+  <text x="464" y="320" class="t xs">0x00 RX_FLAG · 0x04 RX_DATA</text>
+  <text x="464" y="336" class="t xs">0x08 TX_READY · 0x0C TX_DATA</text>
+  <text x="464" y="370" class="t xs" font-weight="700">Offene Fragen</text>
+  <text x="464" y="390" class="t xs">• Welche Register brauchen ein Flipflop?</text>
+  <text x="464" y="407" class="t xs">• Wann wird tx_valid = 1?</text>
+  <text x="464" y="424" class="t xs">• Welche address-Bits wählen das Register?</text>
+  <text x="464" y="441" class="t xs">• Wann wird RX_FLAG wieder 0?</text>
+  <text x="464" y="458" class="t xs">• Was liegt auf rdata, wenn cs_uart = 0?</text>
+  <text x="464" y="475" class="t xs">• Was ist getaktet, was kombinatorisch?</text>
+  <text x="476" y="492" class="t xs i">(lw braucht die Daten im selben Takt)</text>
+
+  <!-- ===== Innere Signale ===== -->
+  <text x="770" y="386" class="t xs i m">innere Signale</text>
+  <line x1="720" y1="410" x2="820" y2="410" class="wire" marker-end="url(#arr)"/>
+  <text x="770" y="404" class="t xs m">tx_data (8)</text>
+  <line x1="720" y1="450" x2="820" y2="450" class="wire" marker-end="url(#arr)"/>
+  <text x="770" y="444" class="t xs m">tx_valid</text>
+  <line x1="820" y1="490" x2="720" y2="490" class="wire" marker-end="url(#arr)"/>
+  <text x="770" y="484" class="t xs m">tx_ready</text>
+  <line x1="820" y1="570" x2="720" y2="570" class="wire" marker-end="url(#arr)"/>
+  <text x="770" y="564" class="t xs m">rx_data (8)</text>
+  <line x1="820" y1="610" x2="720" y2="610" class="wire" marker-end="url(#arr)"/>
+  <text x="770" y="604" class="t xs m">rx_valid</text>
+
+  <!-- ===== Vorlage ===== -->
+  <rect x="820" y="300" width="220" height="360" rx="8" class="given"/>
+  <text x="878" y="318" class="t xs">clk, rst</text>
+  <text x="968" y="318" class="t xs">Generics</text>
+  <text x="930" y="348" class="t b m">uart</text>
+  <text x="930" y="364" class="t xs m">Vorlage, unverändert</text>
+  <text x="930" y="378" class="t xs m">MIPS/UART/UART.vhd</text>
+
+  <text x="830" y="414" class="t xs">tx_data</text>
+  <text x="830" y="454" class="t xs">tx_valid</text>
+  <text x="830" y="494" class="t xs">tx_ready</text>
+  <text x="830" y="574" class="t xs">rx_data</text>
+  <text x="830" y="614" class="t xs">rx_valid</text>
+  <text x="1032" y="454" class="t xs e">uart_tx</text>
+  <text x="1032" y="594" class="t xs e">uart_rx</text>
+
+  <text x="930" y="525" class="t xs i m">Sender: parallel → seriell</text>
+  <text x="930" y="541" class="t xs i m">Empfänger: seriell → parallel</text>
+
+  <!-- ===== Pin-Seite ===== -->
+  <line x1="1040" y1="450" x2="1160" y2="450" class="wire" marker-end="url(#arr)"/>
+  <text x="1108" y="443" class="t xs">uart_tx</text>
+
+  <line x1="1160" y1="590" x2="1088" y2="590" class="wire"/>
+  <line x1="1052" y1="590" x2="1040" y2="590" class="wire" marker-end="url(#arr)"/>
+  <rect x="1052" y="578" width="36" height="24" rx="4" class="q"/>
+  <text x="1070" y="595" class="t b m">?</text>
+  <text x="1108" y="583" class="t xs">uart_rx</text>
+
+  <rect x="1096" y="446" width="8" height="8" class="port"/>
+  <rect x="1096" y="586" width="8" height="8" class="port"/>
+
+  <rect x="1160" y="428" width="210" height="44" rx="6" class="tool"/>
+  <text x="1265" y="447" class="t b m">Pin R12 · Ausgang</text>
+  <text x="1265" y="463" class="t xs m">→ USB-UART-Chip → PC</text>
+
+  <rect x="1160" y="568" width="210" height="44" rx="6" class="tool"/>
+  <text x="1265" y="587" class="t b m">Pin V12 · Eingang</text>
+  <text x="1265" y="603" class="t xs m">← USB-UART-Chip ← PC</text>
+  <text x="1265" y="630" class="t xs m warn">asynchron zu clk</text>
+
+  <!-- ===== Hinweise ===== -->
+  <text x="30" y="760" class="t b">Hinweise</text>
+  <text x="30" y="782" class="t s">① Schreiben: address führt bei jedem Befehl das ALU-Ergebnis, auch bei addi. Nur memwrite von der CPU sagt „gerade läuft ein sw“. Das write_enable deines Dekoders hängt nur von der Adresse ab.</text>
+  <text x="30" y="802" class="t s">② Lesen: Die CPU hat kein Lesesignal (DataPath.vhd, Zeile 22–27). Ein lw erkennt der Block nur an der Adresse. Deshalb darf Lesen nichts verändern.</text>
+  <text x="30" y="822" class="t s">③ Status: Die CPU sieht den Status nur als Register, das sie per lw über rdata abfragt (Polling). Ein eigener Ausgang hätte keinen Empfänger.</text>
+  <text x="30" y="842" class="t s">?  uart_rx: Frage 2 (Setup/Hold). Was gehört zwischen Pin und Vorlage, wenn die Vorlage unverändert bleiben soll?</text>
+
+  <!-- ===== Legende ===== -->
+  <rect x="30" y="868" width="26" height="18" rx="4" class="task"/>
+  <text x="64" y="882" class="t s">deine Arbeit</text>
+  <rect x="170" y="868" width="26" height="18" rx="4" class="given"/>
+  <text x="204" y="882" class="t s">Vorlage, unverändert</text>
+  <rect x="370" y="868" width="26" height="18" rx="4" class="tool"/>
+  <text x="404" y="882" class="t s">Umgebung in soc_top</text>
+  <rect x="570" y="868" width="26" height="18" rx="4" class="q"/>
+  <text x="604" y="882" class="t s">offene Frage</text>
+  <rect x="730" y="873" width="8" height="8" class="port"/>
+  <text x="746" y="882" class="t s">Port von uart_io</text>
+  <line x1="890" y1="877" x2="930" y2="877" class="wcs" marker-end="url(#arrcs)"/>
+  <text x="938" y="882" class="t s">Chip Select</text>
+</svg>

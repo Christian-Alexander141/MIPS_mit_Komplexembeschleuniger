@@ -1,3 +1,4 @@
+-- fertig 
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
@@ -16,9 +17,12 @@ use ieee.numeric_std.all;
 
 entity complexmult is
     port(
-        a : in std_logic_vector(31 downto 0);
-        b : in std_logic_vector(31 downto 0);
-        c : out std_logic_vector(31 downto 0)
+        op_RE_1 : in std_logic_vector(31 downto 0);
+        op_IM_1 : in std_logic_vector(31 downto 0);
+        op_RE_2 : in std_logic_vector(31 downto 0);
+        op_IM_2 : in std_logic_vector(31 downto 0);
+        result_RE : out std_logic_vector(31 downto 0);
+        result_IM : out std_logic_vector(31 downto 0)
     );
 end entity complexmult;
 
@@ -26,21 +30,22 @@ architecture rtl of complexmult is
     -- signale definieren
     -- a und b.
     -- hinweis : die real und imaginärteile werden durchnummeriert a,b,c,d sie sind nicht identisch mit den signalen a,b,c,d der entity!
-    signal a_real, b_imag, c_real, d_imag : std_logic_vector(1 downto 0);
+    signal a_real, b_imag, c_real, d_imag : std_logic_vector(31 downto 0);
     -- c
-    signal real_part, imag_part : std_logic_vector(3 downto 0);
+    signal real_part, imag_part : std_logic_vector(63 downto 0);
 
     begin
-        a_real <= a(31 downto 15);
-        b_imag <= a(15 downto 0);
+        a_real <= op_RE_1(31 downto 0);
+        b_imag <= op_IM_1(31 downto 0);
         
-        c_real <= b(31 downto 15);
-        d_imag <= b(15 downto 0);
+        c_real <= op_RE_2(31 downto 0);
+        d_imag <= op_IM_2(31 downto 0);
    
         -- multiplikation der komplexen zahlen (a*c-b*d) + (a*d+b*c)i
         real_part <= std_logic_vector(signed(a_real) * signed(c_real) - signed(b_imag) * signed(d_imag));
         imag_part <= std_logic_vector(signed(a_real) * signed(d_imag) + signed(b_imag) * signed(c_real));
-        c <= real_part & imag_part;
+        result_RE <= real_part(31 downto 0);
+        result_IM <= imag_part(31 downto 0);
         
 
 end architecture rtl;

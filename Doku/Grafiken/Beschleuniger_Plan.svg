@@ -122,7 +122,7 @@
   <text class="t xs m ok" x="745" y="193">✔ nur das STATUS-Flipflop</text>
   <text class="t xs m ok" x="745" y="209">✔ 0 nach Reset, 1 bei start</text>
   <text class="t xs m" x="745" y="225">clk, reset</text>
-  <text class="t xs m open" x="745" y="244">Ⓓ wird es je wieder 0?</text>
+  <text class="t xs m ok" x="745" y="244">✔ CODE FERTIG · steuerung.vhd</text>
 
   <!-- Ergebnisregister -->
   <rect class="logic" x="660" y="280" width="170" height="100" rx="6"/>
@@ -151,10 +151,10 @@
   <rect class="logic" x="660" y="420" width="170" height="140" rx="6"/>
   <text class="t b m" x="745" y="447">Rechenwerk</text>
   <text class="t xs m" x="745" y="463">kombinatorisch</text>
-  <text class="t xs m open" x="745" y="487">Ⓔ Wie breit sind die</text>
-  <text class="t xs m open" x="745" y="503">Produkte, welche Bits</text>
-  <text class="t xs m open" x="745" y="519">kommen ins Ergebnis?</text>
-  <text class="t xs m" x="745" y="545">(alter Entwurf: 4 / 4 / 8 Bit)</text>
+  <text class="t xs m ok" x="745" y="487">✔ Ⓔ Produkte 64 Bit,</text>
+  <text class="t xs m ok" x="745" y="503">ins Ergebnis die</text>
+  <text class="t xs m ok" x="745" y="519">unteren 32 Bit</text>
+  <text class="t xs m ok" x="745" y="545">✔ CODE FERTIG · complexmult.vhd</text>
 
   <!-- Rechenwerk -> Ergebnisregister -->
   <path class="wok" d="M745,420 L745,382" marker-end="url(#arrok)"/>
@@ -222,7 +222,5 @@
 
   <text class="t h2" x="760" y="958">Noch zu planen (beim Schreiben des Codes)</text>
   <rect class="q" x="760" y="970" width="710" height="94" rx="6"/>
-  <text class="t s" x="775" y="1010"><tspan class="open" font-weight="700">Ⓓ</tspan> Wird STATUS jemals wieder 0, z. B. bei neuen Operanden oder einem neuen Start?</text>
-  <text class="t s" x="775" y="1030"><tspan class="open" font-weight="700">Ⓔ</tspan> Rechenwerk: Wie breit sind die Produkte zweier 32-Bit-Zahlen, welche Bits ergeben RES_RE/RES_IM?</text>
   <text class="t s" x="775" y="1050"><tspan class="open" font-weight="700">Ⓖ</tspan> Lesepfad: Was liefert er bei CTRL (Vorgabe: 0)?</text>
 </svg>

@@ -11,9 +11,10 @@ entity ergebnisregister is
     port (
         clk   : in  std_logic;
         reset : in  std_logic;                            -- synchron, '1' aktiv
-        load  : in  std_logic;                            -- vom Steuerwerk
-        d     : in  std_logic_vector(BREITE-1 downto 0);  -- vom Rechenwerk
-        q     : out std_logic_vector(BREITE-1 downto 0)
+        start : in  std_logic;                            -- vom Steuerwerk
+        RE : in  std_logic_vector(BREITE-1 downto 0);    -- vom Steuerwerk    
+        IM : in  std_logic_vector(BREITE-1 downto 0);    -- vom Steuerwerk
+        Result : out std_logic_vector(BREITE-1 downto 0)    -- an das Steuerwerk
     );
 end entity ergebnisregister;
 

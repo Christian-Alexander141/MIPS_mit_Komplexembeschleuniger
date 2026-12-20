@@ -13,6 +13,9 @@ mit gestrichenem M6 etwa 2 h. Stimmen die Zeiten nicht, sag Bescheid; dann versc
 **Prüfung:** `Doku/Tutorchat/stand_pruefen.sh` (prüft nur, ändert nichts). Ein Meilenstein gilt als erledigt, wenn
 die genannte Zeile `[OK]` zeigt.
 
+**Arbeitsteilung neu (So 20.12., 19:15, deine Entscheidung):** Zurück zum ursprünglichen Plan. Du baust nur Beschleuniger,
+Adressdekoder und Lese-Multiplexer (fertig). Claude schreibt `soc_top` und die XDC (erledigt 19:20) und lässt die Golden TB laufen.
+
 ## Meilensteine
 
 | # | Fällig | Meilenstein | Wer | Erledigt, wenn | Aufwand |
@@ -22,10 +25,10 @@ die genannte Zeile `[OK]` zeigt.
 | M4 | ✔ Sa 23:11 | RAM 1024 × 32, asynchron lesen | Claude | `RAM [OK]` | – |
 | M1 | So 09:30 | Adressdekoder ohne Latches | du | `Adressdecoder [OK]` | 0,5 h |
 | M5 | So 11:30 | CMUL nach Registerkarte (0x7F00, START, STATUS, Ergebnisse) | du | `CMUL [OK]` | 2 h |
-| M6 | So 12:30 | eigene TB für CMUL: ein Testfall richtig (optional) | du | `[TB OK]` unter CMUL | 1 h |
-| M7 | So 15:00 | `soc_top` verdrahtet, Ports genau `clk, rst, uart_rx, uart_tx` | du | `soc_top [OK]` | 1,75 h |
+| M6 | gestrichen | eigene TB für CMUL: ein Testfall richtig (optional) | du | `[TB OK]` unter CMUL | 1 h |
+| M7 | ✔ So 19:20 | `soc_top` verdrahtet, Ports genau `clk, rst, uart_rx, uart_tx` | Claude | `soc_top [OK]` | 1,75 h |
 | M8 | So 18:00 | Golden Testbench bestanden | du | `Golden TB [OK]` | 3 h |
-| M9 | So 19:00 | XDC: 4 Pins, IOSTANDARD, Takt 12 MHz | du | `XDC [OK]` | 1 h |
+| M9 | ✔ So 19:20 | XDC: 4 Pins, IOSTANDARD, Takt 12 MHz | Claude | `XDC [OK]` | 1 h |
 | Ziel | So 20:00 | Puffer, alles grün | | alle Zeilen `[OK]` | 1 h |
 
 **Wenn es eng wird:** zuerst M6 streichen, die Golden TB prüft CMUL mit. Danach den Puffer nutzen.
@@ -58,3 +61,6 @@ Nachts finden keine Prüfungen statt. Die Termine laufen nur, solange diese Clau
 | Sa 23:11 | M2, M3, M4 (Claude, neue Arbeitsteilung) | Plan neu aufgesetzt, **im Plan**, ≈ 1 h Puffer | So 09:00 M1 Adressdekoder |
 | So 13:07 | – (keine Code-Änderung seit Sa 23:11; vormittags CMUL-Planung im Schaubild `Beschleuniger_Plan.svg`) | **hinter Plan**, ≈ 3 h (M1 seit 09:30, M5 seit 11:30 überfällig, Planung zählt ≈ 0,5 h). Rest ≈ 7,25 h ohne M6, bis 20:00 ≈ 6,2 h | M6 streichen; sofort M1 (20 min), Ⓐ–Ⓖ bis 14:00 klären, CMUL bis 15:30, soc_top bis 17:00, Golden TB bis 19:30, XDC bis 20:30 |
 | So 16:09 | – (keine Code-Änderung seit Sa 23:11; CMUL-Planung Ⓐ, Ⓑ, Ⓕ, Ⓖ im Schaubild abgeschlossen, offen nur Ⓒ Ⓓ Ⓔ Ⓖ-Detail) | **hinter Plan**, ≈ 3,75 h (M1, M5 und M7 überfällig, M6 gestrichen, Planung zählt ≈ 0,5 h). Rest ≈ 7,75 h, bis 20:00 nur ≈ 3,85 h | Ziel 20:00 nicht mehr erreichbar; realistisch ≈ 24:00. Sofort M1 (20 min), dann CMUL bis 18:00, soc_top bis 19:45, Golden TB bis 22:45, XDC bis 23:45 – oder Golden TB/XDC auf Mo früh |
+| So 19:07 | – (M5 angefangen: Registerdecoder fertig und geprüft, Steuerwerk in Arbeit, `lesepfad.vhd` leer; M1 weiter mit Latches) | **hinter Plan**, ≈ 6,75 h (M1, M5 zu ≈ ¼, M7, M8 überfällig). Rest ≈ 7,5 h, bis 20:00 nur ≈ 0,9 h | Ziel 20:00 nicht erreichbar. Vorschlag: XDC jetzt vorziehen (unabhängig, ≈ 30 min, nur die 4 Ports), dann Steuerwerk, M1, Operanden/Rechenwerk/Ergebnis/Lesepfad, soc_top heute; Golden TB Mo früh |
+| So 19:20 | M7 `soc_top` und M9 XDC (Claude, neue Arbeitsteilung). Golden TB mit Platzhaltern für Dekoder und CMUL (nur Scratchpad) **bestanden**, 36/36 Bytes | Rest nur noch M1 (≈ 0,5 h) und M5 (≈ 1,5 h), dann M8 = Golden TB mit deinen Blöcken. Ende ≈ 22:00 realistisch | Steuerwerk fertig, dann Operanden, Rechenwerk, Ergebnisregister, Lesepfad, `beschleuniger` mit Ports wie in `soc_top`; M1 dazwischen |
+| **So 20:03 Abschluss** | M2, M3, M4 (Claude), M7 `soc_top` und M9 XDC `[OK]` (Claude). CMUL: Registerdecoder und Steuerwerk fertig (du); Rechenwerk in Arbeit; Operanden, Ergebnisregister, Lesepfad (Datei leer) und Toplevel offen | **Ziel nicht erreicht.** Offen: M1 Adressdekoder (Latches, ≈ 0,5 h), M5 Rest (≈ 2–2,5 h im heutigen Tempo), M8 Golden TB mit deinen Blöcken (≈ 0,5–1 h, `soc_top` ist mit Platzhaltern schon nachgewiesen). Zusammen ≈ 3–4 h | Heute bis ≈ 23:30 weiter, oder Rest Mo früh (dann Mo ≈ 3–4 h weniger für VivaClaw und Agentenlauf) |

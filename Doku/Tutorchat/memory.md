@@ -667,3 +667,62 @@ Dein alter Entwurf ist als Ist-Stand in `Beschleuniger_Anschluesse.svg` gezeichn
 
 **Zeit:** Check So 13:07 ergab „hinter ≈ 3 h“. Vorschlag: M6 streichen, CMUL bis 15:30, soc_top bis 17:00,
 Golden TB bis 19:30, XDC bis 20:30. Planung beendet gegen 15:55, als Nächstes M1 (Dekoder) und der CMUL-Code.
+
+**Nachtrag So 20.12., nachmittags (Registerdecoder):** `MIPS/KomplexerBeschläuniger/Registerdecoder.vhd` ist **fertig** (du).
+Er ist kombinatorisch, die Sensitivitätsliste vollständig, `start` nur bei Code `100` (CTRL), ohne Latch und ohne Rückkopplung.
+Ⓒ entschieden: Start bei **jedem** Schreibzugriff auf CTRL, Bit 0 wird nicht geprüft. Ⓓ entschieden: STATUS bleibt nach dem Start 1
+(Moore-Automat mit 2 Zuständen). Gelernt: Die Reihenfolge der Zeilen in einem Prozess ist keine zeitliche Reihenfolge, es gewinnt die letzte
+Zuweisung. Die Synthese ignoriert die Sensitivitätsliste. „Behalte alten Wert“ ohne Takt ergibt ein Latch, auch wenn GHDL es nicht „latch“ nennt.
+
+## 17. Arbeitsteilung zurück zum Ursprungsplan (So 20.12.2026, 19:15)
+
+**Deine Entscheidung:** „wir gehen ganz zum ursprünglichen Plan zurück, ich schreibe nur den Beschleuniger, Adressdecoder und
+Lese-Multiplexer, den Rest machst du“.
+
+**Claude hat geschrieben (19:20, im KI-Verzeichnis der Arbeit angeben):**
+- `MIPS/soc_top.vhd`:
+  - Ports `clk, rst, uart_rx, uart_tx`.
+  - Reset-Synchronizer: asynchron setzen, synchron loslassen.
+  - Verdrahtet CPU, Adressdecoder, RAM, `beschleuniger`, uart_io und LeseMux. Jedes Gerät bekommt `memwrite` als `write` und sein `cs_`.
+  - `read_enable` und `write_enable` des Dekoders bleiben `open`.
+- `MIPS/soc_top.xdc`:
+  - Pins F14 (clk), G15 (rst), V12 (uart_rx), R12 (uart_tx), alle LVCMOS33.
+  - `create_clock` 83,333 ns (12 MHz), CONFIG_VOLTAGE und CFGBVS wie im Master-XDC.
+
+**Geprüft:** Golden TB **bestanden** (36/36 Bytes), mit privaten Platzhaltern für Dekoder und CMUL (nur im Scratchpad, nicht im Repo).
+Damit sind `soc_top`, RAM, uart_io, dein LeseMux und die CPU zusammen nachgewiesen.
+
+**Dein Beschleuniger muss genau diese Schnittstelle haben** (so in `soc_top` eingebunden):
+`entity beschleuniger` mit den Ports `clk, reset, cs_komplex, write : in std_logic; address, data_in : in slv(31:0); data_out : out slv(31:0)`.
+Generic `BASE_ADDR`, `read` und `statusbit` entfallen.
+
+**Rest (du):** M1 Adressdekoder ohne Latches. M5 Beschleuniger: Steuerwerk, Operanden, Rechenwerk, Ergebnisregister, Lesepfad, Toplevel.
+Danach läuft M8 (Golden TB) mit deinen Blöcken.
+
+**Nachtrag So 20.12., ca. 20:00 (Steuerwerk):** `steuerung.vhd` ist **fertig** (du). Moore-Automat mit Z0 (STATUS 0) und
+OVERTAKE (STATUS 1): bei `start = 1` nach OVERTAKE, dort bleibt er bis zum Reset (Ⓓ: STATUS bleibt 1, sonst könnte das Programm die 1 verpassen).
+Asynchroner Reset setzt `zustand` und `status`. Private Kurzsimulation: Reset, Start, Halten, zweiter Start, Reset in OVERTAKE sind alle korrekt.
+Gelernt: Den Takt zeichnet man nicht in den Graphen, jeder Pfeil gilt „an der nächsten Flanke“. Den asynchronen Reset zeichnet man als einen Pfeil aus dem Nichts.
+`zustand <= naechster_zustand` im selben getakteten Prozess erzeugt ein Extra-Register, und der Automat schwingt.
+Eine Zuweisung direkt nach `begin` eines getakteten Prozesses wirkt auch an der fallenden Flanke.
+
+**Abschluss-Check So 20.12., 20:03: Ziel „SoC durch bis 20:00“ nicht erreicht.**
+- `[OK]`: CPU, LeseMux, RAM (+TB), uart_io (+TB), XDC. `soc_top` ist geschrieben und mit Platzhaltern bestanden, scheitert aber im Skript noch an der leeren `lesepfad.vhd`.
+- Fertig von dir: Registerdecoder, Steuerwerk.
+- Offen (du):
+  - M1 Adressdekoder: Latches, ≈ 0,5 h.
+  - CMUL-Rest: Rechenwerk (in Arbeit, Ⓔ Produktbreite), Operanden, Ergebnisregister, Lesepfad, Toplevel `beschleuniger`; ≈ 2–2,5 h.
+  - Danach M8 Golden TB, ≈ 0,5–1 h.
+- Zusammen ≈ 3–4 h.
+- Auswirkung: Ist es heute bis ≈ 23:30 fertig, bleibt Mo–Mi wie geplant (Mo VivaClaw aufs Board, Di Agentenlauf, Mi Kapitel und Abgabe 23:00).
+  Sonst gehen Mo früh ≈ 3–4 h davon ab.
+
+**Nachtrag So 20.12., ca. 21:00 (Rechenwerk):** `complexmult.vhd` ist **fertig** (du).
+- 4 × 32 Bit rein (`op_RE_1`, `op_IM_1`, `op_RE_2`, `op_IM_2`), 2 × 32 Bit raus (`result_RE`, `result_IM`).
+- Rechnet intern mit 64 Bit, ausgegeben werden je die unteren 32 Bit.
+- Private Kurzprüfung mit den Programm-Testfällen 1, 3 und 4 (Überlauf 0x80000000) und einem Vorzeichenfall: alles korrekt.
+
+Gelernt:
+- Ⓔ: signed 32 × 32 ergibt 64 Bit.
+- `real_part` und `imag_part` sind zwei getrennte Zahlen, keine Hälften eines gepackten Worts.
+- Abschneiden per Ausschnitt `(31 downto 0)`. Nicht `resize`: Es behält bei `signed` das Vorzeichenbit, und Testfall 4 fiele durch.

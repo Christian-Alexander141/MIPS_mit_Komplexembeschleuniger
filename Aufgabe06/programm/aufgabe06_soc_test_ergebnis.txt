@@ -1,0 +1,41 @@
+Programm: aufgabe06_soc_test
+Takte: 36738
+
+Register (ungleich 0):
+  $8  $t0   = 0x00000080 (dez: 128)
+  $9  $t1   = 0x00000100 (dez: 256)
+  $11 $t3   = 0x80000000 (dez: -2147483648)
+  $12 $t4   = 0x00000001 (dez: 1)
+  $14 $t6   = 0x80000000 (dez: -2147483648)
+  $16 $s0   = 0x00007f00 (dez: 32512)
+  $17 $s1   = 0x00007f20 (dez: 32544)
+  $18 $s2   = 0x00000124 (dez: 292)
+  $19 $s3   = 0x00000124 (dez: 292)
+  $20 $s4   = 0x80000000 (dez: -2147483648)
+  $23 $s7   = 0x00000001 (dez: 1)
+
+RAM:
+  [0x00000100] = 0x00000053 (dez: 83)
+  [0x00000104] = 0x00000017 (dez: 23)
+  [0x00000108] = 0x0000000e (dez: 14)
+  [0x0000010c] = 0xffffffdf (dez: -33)
+  [0x00000110] = 0xffffffdc (dez: -36)
+  [0x00000114] = 0x61c06a00 (dez: 1640000000)
+  [0x00000118] = 0x17d78400 (dez: 400000000)
+  [0x00000120] = 0x80000000 (dez: -2147483648)
+
+CMUL:
+  Latenz: 4 Takte, Nachkommabits: 0
+  A = -32768 -32768 j, B = -32768 -32768 j
+  Ergebnis = 0 -2147483648 j (RES_RE = 0x00000000, RES_IM = 0x80000000), DONE = 1
+  Berechnungen gestartet: 4, Takte belegt: 16
+
+UART:
+  104 Takte pro Bit, RX_FLAG = 0, RX_DATA = 0x53, TX_READY = 0
+  empfangen (PC -> SoC): 53
+  gesendet (SoC -> PC): 36 Byte
+    53 00 00 00 17 00 00 00
+    0e 00 00 00 df ff ff ff
+    dc ff ff ff 00 6a c0 61
+    00 84 d7 17 00 00 00 00
+    00 00 00 80

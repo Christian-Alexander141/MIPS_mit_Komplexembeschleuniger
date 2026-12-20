@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1080" viewBox="0 0 1500 1080">
+  <defs>
+    <style>
+      .t  { font-family: 'DejaVu Sans', Arial, Helvetica, sans-serif; fill: #111827; }
+      .h1 { font-size: 22px; font-weight: 700; }
+      .h2 { font-size: 15px; font-weight: 700; }
+      .b  { font-size: 13px; font-weight: 700; }
+      .s  { font-size: 12px; }
+      .xs { font-size: 11px; fill: #374151; }
+      .m  { text-anchor: middle; }
+      .e  { text-anchor: end; }
+      .ok   { fill: #15803d; }
+      .open { fill: #b45309; }
+      .csl  { fill: #7c3aed; }
+      .task  { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.8; }
+      .logic { fill: #ffffff; stroke: #3b82f6; stroke-width: 1.4; stroke-dasharray: 6 4; }
+      .tool  { fill: #ffffff; stroke: #9ca3af; stroke-width: 1.4; }
+      .spec  { fill: #f3f4f6; stroke: #9ca3af; stroke-width: 1.2; }
+      .q     { fill: #fffbeb; stroke: #d97706; stroke-width: 1.4; stroke-dasharray: 4 3; }
+      .done  { fill: #f0fdf4; stroke: #16a34a; stroke-width: 1.4; }
+      .port  { fill: #ffffff; stroke: #1d4ed8; stroke-width: 1.4; }
+      .wire  { stroke: #1f2937; stroke-width: 1.8; fill: none; }
+      .wok   { stroke: #16a34a; stroke-width: 1.8; fill: none; }
+      .wq    { stroke: #d97706; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; }
+      .row   { stroke: #d1d5db; stroke-width: 1; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrok" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrq" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect width="1500" height="1080" fill="#ffffff"/>
+
+  <!-- Titel -->
+  <text class="t h1" x="30" y="38">Komplex-Beschleuniger: Planung für die Registerkarte 0x7F00</text>
+  <text class="t s" x="30" y="60">Grün = von dir entschieden · Orange = noch zu planen · Grau = Vorgabe (Aufgabentext 06) · Ist-Stand deines Entwurfs: Beschleuniger_Anschluesse.svg · Stand 20.12.2026</text>
+
+  <!-- ============ Umgebung links ============ -->
+  <rect class="tool" x="30" y="105" width="200" height="50" rx="6"/>
+  <text class="t b m" x="130" y="126">Takt &amp; Reset</text>
+  <text class="t xs m" x="130" y="144">12 MHz (F14) · BTN0 (G15)</text>
+
+  <rect class="tool" x="30" y="168" width="200" height="50" rx="6"/>
+  <text class="t b m" x="130" y="189">Adressdekoder</text>
+  <text class="t xs m" x="130" y="207">cs_komplex für 0x7F00 – 0x7F1F</text>
+
+  <rect class="tool" x="30" y="245" width="200" height="320" rx="6"/>
+  <text class="t b m" x="130" y="405">CPU (MIPS)</text>
+  <text class="t xs m" x="130" y="423">vorgegeben, unverändert</text>
+
+  <!-- ============ Beschleuniger ============ -->
+  <rect class="task" x="330" y="85" width="850" height="545" rx="10"/>
+  <text class="t b" x="350" y="108">beschleuniger · dein Toplevel (komplexbesch_top.vhd)</text>
+
+  <!-- Ports links -->
+  <rect class="port" x="325" y="130" width="10" height="10"/>
+  <rect class="port" x="325" y="188" width="10" height="10"/>
+  <rect class="port" x="325" y="265" width="10" height="10"/>
+  <rect class="port" x="325" y="300" width="10" height="10"/>
+  <rect class="port" x="325" y="515" width="10" height="10"/>
+
+  <!-- clk, reset -->
+  <path class="wok" d="M230,135 L420,135"/>
+  <text class="t s" x="240" y="128">clk, reset</text>
+  <text class="t xs ok" x="430" y="139">✔ asynchron, an alle Register: Operanden, Steuerwerk (STATUS), Ergebnisregister</text>
+
+  <!-- cs_komplex -->
+  <path class="wok" d="M230,193 L428,193" marker-end="url(#arrok)"/>
+  <text class="t s csl" x="240" y="186">cs_komplex</text>
+  <text class="t xs ok" x="240" y="211">✔ neuer Port</text>
+
+  <!-- memwrite -->
+  <path class="wok" d="M230,270 L428,270" marker-end="url(#arrok)"/>
+  <text class="t s" x="240" y="263">memwrite</text>
+
+  <!-- address -->
+  <path class="wok" d="M230,305 L428,305" marker-end="url(#arrok)"/>
+  <text class="t s" x="240" y="298">address</text>
+  <text class="t xs ok" x="240" y="323">✔ Bit 4..2 Ⓐ</text>
+  <!-- Abzweig address(4:2) zum Lesepfad -->
+  <circle cx="395" cy="305" r="3.5" fill="#16a34a"/>
+  <path class="wok" d="M395,305 L395,610 L1070,610 L1070,603" marker-end="url(#arrok)"/>
+  <text class="t xs ok" x="880" y="624">address(4:2) direkt zum Lesepfad ✔</text>
+
+  <!-- writedata -->
+  <path class="wire" d="M230,520 L428,520" marker-end="url(#arr)"/>
+  <text class="t s" x="240" y="513">writedata (32)</text>
+  <text class="t s" x="340" y="538">data_in</text>
+
+  <!-- ============ Teilblöcke ============ -->
+  <!-- Registerdecoder (neu) -->
+  <rect class="logic" x="430" y="160" width="180" height="220" rx="6"/>
+  <text class="t xs csl" x="438" y="197">cs_komplex</text>
+  <text class="t b m" x="520" y="235">Registerdecoder</text>
+  <text class="t xs m ok" x="520" y="251">✔ neu · kombinatorisch</text>
+  <text class="t xs m" x="520" y="265">kein clk, kein reset</text>
+  <text class="t xs" x="438" y="285">write</text>
+  <text class="t xs" x="438" y="320">addr(4:2)</text>
+  <text class="t xs m ok" x="520" y="350">✔ CODE FERTIG (20.12.)</text>
+  <text class="t xs m ok" x="520" y="366">Registerdecoder.vhd</text>
+
+  <!-- start -> Steuerwerk und Ergebnisregister -->
+  <path class="wok" d="M610,200 L658,200" marker-end="url(#arrok)"/>
+  <text class="t xs ok" x="614" y="193">start</text>
+  <circle cx="635" cy="200" r="3.5" fill="#16a34a"/>
+  <path class="wok" d="M635,200 L635,315 L658,315" marker-end="url(#arrok)"/>
+
+  <!-- load x4 -> Operanden -->
+  <path class="wok" d="M520,380 L520,418" marker-end="url(#arrok)"/>
+  <text class="t xs ok" x="528" y="404">4 Ladesignale (load)</text>
+
+  <!-- Steuerwerk (nur STATUS-FF) -->
+  <rect class="logic" x="660" y="150" width="170" height="105" rx="6"/>
+  <text class="t b m" x="745" y="176">Steuerwerk</text>
+  <text class="t xs m ok" x="745" y="193">✔ nur das STATUS-Flipflop</text>
+  <text class="t xs m ok" x="745" y="209">✔ 0 nach Reset, 1 bei start</text>
+  <text class="t xs m" x="745" y="225">clk, reset</text>
+  <text class="t xs m open" x="745" y="244">Ⓓ wird es je wieder 0?</text>
+
+  <!-- Ergebnisregister -->
+  <rect class="logic" x="660" y="280" width="170" height="100" rx="6"/>
+  <text class="t b m" x="745" y="303">Ergebnisregister</text>
+  <text class="t xs m ok" x="745" y="320">✔ RES_RE, RES_IM</text>
+  <text class="t xs m ok" x="745" y="335">✔ 2 × 32 Bit</text>
+  <text class="t xs m ok" x="745" y="350">✔ laden bei start</text>
+  <text class="t xs m" x="745" y="368">clk, reset</text>
+
+  <!-- Operanden -->
+  <rect class="logic" x="430" y="420" width="180" height="140" rx="6"/>
+  <text class="t b m" x="520" y="447">Operanden</text>
+  <text class="t xs m" x="520" y="464">A_RE, A_IM, B_RE, B_IM</text>
+  <text class="t xs m ok" x="520" y="481">✔ 4 × 32 Bit</text>
+  <text class="t xs m ok" x="520" y="497">✔ übernehmen data_in,</text>
+  <text class="t xs m ok" x="520" y="512">wenn ihr load = 1</text>
+  <text class="t xs m" x="520" y="545">clk, reset</text>
+
+  <!-- Operanden -> Rechenwerk -->
+  <path class="wok" d="M610,480 L658,480" marker-end="url(#arrok)"/>
+  <!-- Operanden -> Lesepfad -->
+  <path class="wok" d="M580,560 L580,580 L988,580" marker-end="url(#arrok)"/>
+  <text class="t xs ok" x="850" y="574">A_RE … B_IM (lesbar)</text>
+
+  <!-- Rechenwerk -->
+  <rect class="logic" x="660" y="420" width="170" height="140" rx="6"/>
+  <text class="t b m" x="745" y="447">Rechenwerk</text>
+  <text class="t xs m" x="745" y="463">kombinatorisch</text>
+  <text class="t xs m open" x="745" y="487">Ⓔ Wie breit sind die</text>
+  <text class="t xs m open" x="745" y="503">Produkte, welche Bits</text>
+  <text class="t xs m open" x="745" y="519">kommen ins Ergebnis?</text>
+  <text class="t xs m" x="745" y="545">(alter Entwurf: 4 / 4 / 8 Bit)</text>
+
+  <!-- Rechenwerk -> Ergebnisregister -->
+  <path class="wok" d="M745,420 L745,382" marker-end="url(#arrok)"/>
+  <text class="t xs" x="752" y="405">RE, IM</text>
+
+  <!-- STATUS -> Lesepfad -->
+  <path class="wok" d="M830,200 L988,200" marker-end="url(#arrok)"/>
+  <text class="t xs ok" x="840" y="193">STATUS (1 Bit)</text>
+  <!-- RES -> Lesepfad -->
+  <path class="wok" d="M830,330 L988,330" marker-end="url(#arrok)"/>
+  <text class="t xs ok" x="840" y="323">RES_RE, RES_IM</text>
+
+  <!-- Lesepfad -->
+  <rect class="logic" x="990" y="150" width="160" height="450" rx="6"/>
+  <text class="t b m" x="1070" y="395">Lesepfad</text>
+  <text class="t xs m" x="1070" y="412">Multiplexer</text>
+  <text class="t xs m" x="1070" y="427">kombinatorisch</text>
+  <text class="t xs m ok" x="1070" y="452">✔ Auswahl direkt</text>
+  <text class="t xs m ok" x="1070" y="467">über address(4:2)</text>
+  <text class="t xs m open" x="1070" y="492">Ⓖ CTRL liest 0</text>
+  <text class="t xs m open" x="1070" y="507">(Vorgabe): wie?</text>
+
+  <!-- data_out -->
+  <rect class="port" x="1175" y="515" width="10" height="10"/>
+  <path class="wire" d="M1150,520 L1288,520" marker-end="url(#arr)"/>
+  <text class="t s" x="1192" y="513">data_out (32)</text>
+  <rect class="tool" x="1290" y="495" width="180" height="50" rx="6"/>
+  <text class="t b m" x="1380" y="516">Lese-Multiplexer</text>
+  <text class="t xs m" x="1380" y="534">→ readdata der CPU</text>
+
+  <!-- ============ Registerkarte (Vorgabe) ============ -->
+  <text class="t h2" x="30" y="668">Vorgabe: Registerkarte CMUL (Basis 0x7F00)</text>
+  <rect class="spec" x="30" y="680" width="690" height="262" rx="6"/>
+  <text class="t b" x="45"  y="702">Offset</text>
+  <text class="t b" x="110" y="702">Name</text>
+  <text class="t b" x="200" y="702">Zugriff</text>
+  <text class="t b" x="275" y="702">Inhalt</text>
+  <line class="row" x1="40" y1="710" x2="710" y2="710"/>
+  <text class="t s" x="45" y="728">0x00</text><text class="t s" x="110" y="728">A_RE</text><text class="t s" x="200" y="728">R/W</text><text class="t s" x="275" y="728">Operand a, Realteil (32 Bit mit Vorzeichen)</text>
+  <text class="t s" x="45" y="750">0x04</text><text class="t s" x="110" y="750">A_IM</text><text class="t s" x="200" y="750">R/W</text><text class="t s" x="275" y="750">Operand a, Imaginärteil</text>
+  <text class="t s" x="45" y="772">0x08</text><text class="t s" x="110" y="772">B_RE</text><text class="t s" x="200" y="772">R/W</text><text class="t s" x="275" y="772">Operand b, Realteil</text>
+  <text class="t s" x="45" y="794">0x0C</text><text class="t s" x="110" y="794">B_IM</text><text class="t s" x="200" y="794">R/W</text><text class="t s" x="275" y="794">Operand b, Imaginärteil</text>
+  <text class="t s" x="45" y="816">0x10</text><text class="t s" x="110" y="816">CTRL (Start)</text><text class="t s" x="200" y="816">W</text><text class="t s" x="275" y="816">Schreiben mit Bit 0 = 1 startet die Berechnung; liest 0</text>
+  <text class="t s" x="45" y="838">0x14</text><text class="t s" x="110" y="838">STATUS</text><text class="t s" x="200" y="838">R</text><text class="t s" x="275" y="838">Bit 0 = 1: Ergebnis gültig; Bit 31..1 = 0; nach Reset 0</text>
+  <text class="t s" x="45" y="860">0x18</text><text class="t s" x="110" y="860">RES_RE</text><text class="t s" x="200" y="860">R</text><text class="t s" x="275" y="860">A_RE·B_RE − A_IM·B_IM (untere 32 Bit)</text>
+  <text class="t s" x="45" y="882">0x1C</text><text class="t s" x="110" y="882">RES_IM</text><text class="t s" x="200" y="882">R</text><text class="t s" x="275" y="882">A_RE·B_IM + A_IM·B_RE (untere 32 Bit)</text>
+  <line class="row" x1="40" y1="892" x2="710" y2="892"/>
+  <text class="t xs" x="45" y="910">Latenz frei, mindestens 1 Takt. STATUS = 1 erst, wenn RES_RE/RES_IM zu diesem Start gehören.</text>
+  <text class="t xs" x="45" y="928">Schreiben auf nur lesbare Register hat keine Wirkung. Beschrieben wird nur bei memwrite = 1 und cs = 1.</text>
+
+  <!-- ============ Entscheidungen und offene Fragen ============ -->
+  <text class="t h2" x="760" y="668">Entschieden</text>
+  <rect class="done" x="760" y="680" width="710" height="252" rx="6"/>
+  <text class="t s" x="775" y="702">✔ cs_komplex: neuer Port, geht in den Registerdecoder; BASE_ADDR-Vergleich und Generic entfallen.</text>
+  <text class="t s" x="775" y="724">✔ Alle Register-Blöcke setzen asynchron zurück, wie CPU und uart_io.</text>
+  <text class="t s" x="775" y="746">✔ Latenz 1: Das Ergebnis steht einen Takt nach dem Start bereit.</text>
+  <text class="t s" x="775" y="768">✔ MMIO: Die CPU liest/schreibt die 8 Register per lw/sw. Ports read und statusbit entfallen.</text>
+  <text class="t s" x="775" y="790">✔ Ⓐ Registerauswahl: address(4 downto 2). Bit 1..0 sind immer 00 (Wortadressen), ignoriert.</text>
+  <text class="t s" x="775" y="812">✔ Registerdecoder (neu, kombinatorisch): cs_komplex, write, address(4:2) → 4 × load, start.</text>
+  <text class="t s" x="775" y="834">✔ Ⓑ Operanden: 4 × 32-Bit-Register, übernehmen data_in mit der Flanke, wenn ihr load = 1.</text>
+  <text class="t s" x="775" y="856">✔ Ⓒ Start = jeder Schreibzugriff auf CTRL (Code 100), Bit 0 wird nicht geprüft (reicht fürs Programm).</text>
+  <text class="t s" x="775" y="878">✔ Steuerwerk = nur das STATUS-Flipflop: 0 nach Reset, 1 bei start. Lesen läuft ohne Steuerwerk.</text>
+  <text class="t s" x="775" y="900">✔ Ⓕ Ergebnisregister: RES_RE, RES_IM je 32 Bit, laden bei start (gleiche Flanke wie STATUS).</text>
+  <text class="t s" x="775" y="922">✔ Ⓖ Lesepfad: Multiplexer mit address(4:2) direkt, legt das adressierte Register auf data_out.</text>
+
+  <text class="t h2" x="760" y="958">Noch zu planen (beim Schreiben des Codes)</text>
+  <rect class="q" x="760" y="970" width="710" height="94" rx="6"/>
+  <text class="t s" x="775" y="1010"><tspan class="open" font-weight="700">Ⓓ</tspan> Wird STATUS jemals wieder 0, z. B. bei neuen Operanden oder einem neuen Start?</text>
+  <text class="t s" x="775" y="1030"><tspan class="open" font-weight="700">Ⓔ</tspan> Rechenwerk: Wie breit sind die Produkte zweier 32-Bit-Zahlen, welche Bits ergeben RES_RE/RES_IM?</text>
+  <text class="t s" x="775" y="1050"><tspan class="open" font-weight="700">Ⓖ</tspan> Lesepfad: Was liefert er bei CTRL (Vorgabe: 0)?</text>
+</svg>

@@ -42,9 +42,9 @@ begin
         else
             read_enable  <= '0';
             write_enable <= '0';
-            cs_ram <= '0';
-            cs_komplex <= '0';
-            cs_uart <= '0';
+            cs_ram       <= '0';
+            cs_komplex   <= '0';
+            cs_uart      <= '0';
 
         end if;
     end process;

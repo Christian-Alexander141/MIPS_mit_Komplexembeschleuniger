@@ -1,0 +1,39 @@
+# Automatisch erzeugt vom MIPS-Emulator – Programm: aufgabe06_soc_test
+# PC -> SoC (empfangen): 53
+# SoC -> PC (gesendet), 36 Byte, ein Byte pro Zeile (hex), Spalte 2 = Takt des Schreibzugriffs auf TX_DATA
+53       254
+00      1296
+00      2338
+00      3380
+17      4423
+00      5465
+00      6507
+00      7549
+0e      8591
+00      9633
+00     10675
+00     11717
+df     12759
+ff     13801
+ff     14843
+ff     15885
+dc     16927
+ff     17969
+ff     19011
+ff     20053
+00     21096
+6a     22138
+c0     23180
+61     24223
+00     25266
+84     26308
+d7     27350
+17     28392
+00     29435
+00     30477
+00     31519
+00     32561
+00     33604
+00     34646
+00     35688
+80     36731

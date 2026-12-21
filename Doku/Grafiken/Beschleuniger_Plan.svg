@@ -23,6 +23,7 @@
       .wire  { stroke: #1f2937; stroke-width: 1.8; fill: none; }
       .wok   { stroke: #16a34a; stroke-width: 1.8; fill: none; }
       .wq    { stroke: #d97706; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; }
+      .fertig { fill: #7c3aed; font-size: 17px; font-weight: 700; }
       .row   { stroke: #d1d5db; stroke-width: 1; }
     </style>
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
@@ -40,7 +41,7 @@
 
   <!-- Titel -->
   <text class="t h1" x="30" y="38">Komplex-Beschleuniger: Planung für die Registerkarte 0x7F00</text>
-  <text class="t s" x="30" y="60">Grün = von dir entschieden · Orange = noch zu planen · Grau = Vorgabe (Aufgabentext 06) · Ist-Stand deines Entwurfs: Beschleuniger_Anschluesse.svg · Stand 20.12.2026</text>
+  <text class="t s" x="30" y="60">Grün = von dir entschieden · Orange = noch zu planen · Grau = Vorgabe (Aufgabentext 06) · <tspan fill="#7c3aed" font-weight="700">✔</tspan> = Block fertig · Ist-Stand deines Entwurfs: Beschleuniger_Anschluesse.svg · Stand 21.12.2026</text>
 
   <!-- ============ Umgebung links ============ -->
   <rect class="tool" x="30" y="105" width="200" height="50" rx="6"/>
@@ -99,6 +100,7 @@
   <rect class="logic" x="430" y="160" width="180" height="220" rx="6"/>
   <text class="t xs csl" x="438" y="197">cs_komplex</text>
   <text class="t b m" x="520" y="235">Registerdecoder</text>
+  <text class="t fertig" x="588" y="236">✔</text>
   <text class="t xs m ok" x="520" y="251">✔ neu · kombinatorisch</text>
   <text class="t xs m" x="520" y="265">kein clk, kein reset</text>
   <text class="t xs" x="438" y="285">write</text>
@@ -119,10 +121,11 @@
   <!-- Steuerwerk (nur STATUS-FF) -->
   <rect class="logic" x="660" y="150" width="170" height="105" rx="6"/>
   <text class="t b m" x="745" y="176">Steuerwerk</text>
+  <text class="t fertig" x="792" y="177">✔</text>
   <text class="t xs m ok" x="745" y="193">✔ nur das STATUS-Flipflop</text>
   <text class="t xs m ok" x="745" y="209">✔ 0 nach Reset, 1 bei start</text>
   <text class="t xs m" x="745" y="225">clk, reset</text>
-  <text class="t xs m ok" x="745" y="244">✔ CODE FERTIG · steuerung.vhd</text>
+  <text class="t xs m ok" x="745" y="244">✔ steuerung.vhd</text>
 
   <!-- Ergebnisregister -->
   <rect class="logic" x="660" y="280" width="170" height="100" rx="6"/>
@@ -150,11 +153,12 @@
   <!-- Rechenwerk -->
   <rect class="logic" x="660" y="420" width="170" height="140" rx="6"/>
   <text class="t b m" x="745" y="447">Rechenwerk</text>
+  <text class="t fertig" x="792" y="448">✔</text>
   <text class="t xs m" x="745" y="463">kombinatorisch</text>
   <text class="t xs m ok" x="745" y="487">✔ Ⓔ Produkte 64 Bit,</text>
   <text class="t xs m ok" x="745" y="503">ins Ergebnis die</text>
   <text class="t xs m ok" x="745" y="519">unteren 32 Bit</text>
-  <text class="t xs m ok" x="745" y="545">✔ CODE FERTIG · complexmult.vhd</text>
+  <text class="t xs m ok" x="745" y="545">✔ complexmult.vhd</text>
 
   <!-- Rechenwerk -> Ergebnisregister -->
   <path class="wok" d="M745,420 L745,382" marker-end="url(#arrok)"/>
@@ -183,6 +187,7 @@
   <text class="t s" x="1192" y="513">data_out (32)</text>
   <rect class="tool" x="1290" y="495" width="180" height="50" rx="6"/>
   <text class="t b m" x="1380" y="516">Lese-Multiplexer</text>
+  <text class="t fertig" x="1446" y="517">✔</text>
   <text class="t xs m" x="1380" y="534">→ readdata der CPU</text>
 
   <!-- ============ Registerkarte (Vorgabe) ============ -->
@@ -221,6 +226,6 @@
   <text class="t s" x="775" y="922">✔ Ⓖ Lesepfad: Multiplexer mit address(4:2) direkt, legt das adressierte Register auf data_out.</text>
 
   <text class="t h2" x="760" y="958">Noch zu planen (beim Schreiben des Codes)</text>
-  <rect class="q" x="760" y="970" width="710" height="94" rx="6"/>
-  <text class="t s" x="775" y="1050"><tspan class="open" font-weight="700">Ⓖ</tspan> Lesepfad: Was liefert er bei CTRL (Vorgabe: 0)?</text>
+  <rect class="q" x="760" y="970" width="710" height="34" rx="6"/>
+  <text class="t s" x="775" y="992"><tspan class="open" font-weight="700">Ⓖ</tspan> Lesepfad: Was liefert er bei CTRL (Vorgabe: 0)?</text>
 </svg>

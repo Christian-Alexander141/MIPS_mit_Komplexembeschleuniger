@@ -726,3 +726,41 @@ Gelernt:
 - Ⓔ: signed 32 × 32 ergibt 64 Bit.
 - `real_part` und `imag_part` sind zwei getrennte Zahlen, keine Hälften eines gepackten Worts.
 - Abschneiden per Ausschnitt `(31 downto 0)`. Nicht `resize`: Es behält bei `signed` das Vorzeichenbit, und Testfall 4 fiele durch.
+
+## 18. Stand zum Weitermachen (Feierabend So 20.12.2026, ca. 21:00)
+
+**Fertig und geprüft:**
+
+| Teil | Wer | Prüfung |
+|---|---|---|
+| CPU (Vorgabe), LeseMux | – / du | `[OK]` |
+| RAM, uart_io (+TBs) | Claude | `[OK]`, `[TB OK]` |
+| `soc_top.vhd`, `soc_top.xdc` | Claude | Golden TB mit Platzhaltern bestanden, XDC `[OK]` |
+| CMUL: Registerdecoder, Steuerwerk, Rechenwerk | du | kompiliert, keine Latches, Kurzsimulation korrekt |
+
+**Offen (du), in dieser Reihenfolge:**
+
+1. **Operandenregister** (A_RE, A_IM, B_RE, B_IM):
+   - 4 × 32 Bit, getaktet, asynchroner Reset.
+   - Übernehmen `data_in`, wenn ihr `load`-Bit 1 ist. Ohne `load` behalten sie ihren Wert.
+   - Ausgänge gehen ans Rechenwerk **und** an den Lesepfad (R/W).
+2. **Ergebnisregister**: RES_RE und RES_IM, 2 × 32 Bit, getaktet, asynchroner Reset, laden bei `start`.
+   Sie übernehmen an derselben Flanke wie STATUS.
+3. **Lesepfad** (`lesepfad.vhd` ist noch **leer**, deshalb bricht das Prüfskript gerade beim Import ab):
+   - kombinatorischer Mux über `address(4 downto 2)`.
+   - Zuordnung: 000 A_RE, 001 A_IM, 010 B_RE, 011 B_IM, 100 CTRL → 0, 101 STATUS (Bit 0, Rest 0), 110 RES_RE, 111 RES_IM.
+   - Vollständige Sensitivitätsliste und ein Wert in jedem Zweig.
+4. **Toplevel `beschleuniger`** (`komplexbesch_top.vhd` neu verdrahten). Ports **genau** so, wie `soc_top` sie erwartet:
+   `clk, reset, cs_komplex, write : in std_logic; address, data_in : in std_logic_vector(31 downto 0); data_out : out std_logic_vector(31 downto 0)`.
+   - Generic `BASE_ADDR`, `read` und `statusbit` raus.
+   - Achtung: Der Registerdecoder heißt beim cs-Port `cs_komplexer`. Im Toplevel einfach richtig zuordnen.
+5. **Alte Dateien:** `ergebnissregister.vhd` (Demo) anpassen oder ersetzen. `tb_beschleuniger.vhd` gehört zur Demo, löschen oder ersetzen
+   (sonst `[TB !!]`).
+6. **M1 Adressdekoder:** Latches an `cs_ram`, `cs_komplex`, `cs_uart`. Jedes Signal braucht in jedem Zweig einen Wert,
+   oder einen Vorgabewert vor dem `if`. Gleiche Regel wie beim Registerdecoder.
+7. **M8:** Claude lässt die Golden TB mit deinen Blöcken laufen (`Aufgabe06/run_golden_tb.sh`).
+
+**Aufwand:** etwa 2–3 h. Danach VivaClaw aufs Board, Agentenlauf, Kapitel. Abgabe Mi 23.12., 23:00.
+
+**Einstieg morgen:** In einer neuen Sitzung „Zeitplan-Check“ sagen oder direkt mit den Operandenregistern anfangen.
+Das Schaubild [../Grafiken/Beschleuniger_Plan.svg](../Grafiken/Beschleuniger_Plan.svg) zeigt den Stand: grün = fertig.
